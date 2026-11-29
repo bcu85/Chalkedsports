@@ -2116,9 +2116,9 @@
         <a href="index.html#bio" class="jump-btn" data-sfx-click="tap">
           <span>📋</span> My Bio
         </a>
-        <button type="button" class="sfx-toggle-btn" id="sfxToggleBtn" data-sfx="on" aria-pressed="true" title="Toggle Web Audio API Chalk &amp; Whistle SFX">
-          <span id="sfxIcon">🔊</span>
-          <span id="sfxLabel">SFX: ON</span>
+        <button type="button" class="sfx-toggle-btn" id="sfxToggleBtn" data-sfx="off" aria-pressed="false" title="Toggle Web Audio API Chalk &amp; Whistle SFX (Off by default)">
+          <span id="sfxIcon">🔇</span>
+          <span id="sfxLabel">SFX: OFF</span>
         </button>
       </nav>
     </div>
@@ -2235,17 +2235,19 @@
   <script>
     const SITE_CONFIG = {
       brandName: "CHALKED SPORTS",
-      enableSoundEffects: true
+      enableSoundEffects: false
     };
 
     class SoundEngine {
-      constructor(enabled = true) {
-        this.enabled = enabled;
+      constructor(enabled = false) {
+        this.enabled = Boolean(enabled);
+        this.userExplicitlyEnabled = false;
         this.ctx = null;
         this.scratchNodes = null;
       }
 
       initContext() {
+        if (!this.enabled || !this.userExplicitlyEnabled) return;
         if (!this.ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (AudioCtx) this.ctx = new AudioCtx();
@@ -2255,11 +2257,12 @@
         }
       }
 
-      setEnabled(state) {
+      setEnabled(state, explicitUserGesture = true) {
         this.enabled = Boolean(state);
+        this.userExplicitlyEnabled = Boolean(state && explicitUserGesture);
         if (!this.enabled) {
           this.stopChalkScratch();
-        } else {
+        } else if (explicitUserGesture) {
           this.playTap();
         }
       }
