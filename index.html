@@ -2262,57 +2262,394 @@
       opacity: 0.24;
     }
 
-    /* 4. Reserved Decorative NFL History Play Chalkboard Slots */
+    /* 4. Coordinator's NFL Historical X's & O's Playbook Modules (Reserved Decorative Slots) */
     .nfl-history-margin-bar {
       width: 100%;
       max-width: 1280px;
       margin: 0 auto;
-      padding: 0.35rem 1.5rem 0.45rem;
-      min-height: 112px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      pointer-events: none;
-      user-select: none;
+      padding: 0.75rem 1.5rem 1.15rem;
+      min-height: 410px;
       position: relative;
-      z-index: 0;
+      z-index: 2;
     }
 
     .nfl-history-chalk-card {
-      width: 310px;
-      min-height: 98px;
-      padding: 0.45rem 0.75rem 0.4rem;
-      border: 1px dashed rgba(244, 244, 240, 0.16);
-      border-radius: 8px;
-      background: rgba(6, 10, 8, 0.45);
+      width: 100%;
+      border: 1.5px dashed rgba(244, 244, 240, 0.28);
+      border-radius: 12px;
+      background: linear-gradient(165deg, rgba(8, 13, 10, 0.94), rgba(5, 8, 6, 0.97));
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
+      padding: 1rem 1.15rem;
       display: flex;
       flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .nfl-xo-top-bar {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 0.2rem;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px dashed rgba(244, 244, 240, 0.18);
+    }
+
+    .nfl-xo-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .nfl-xo-eyebrow {
+      font-family: var(--font-athletic);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--chalk-yellow);
+    }
+
+    .nfl-xo-main-heading {
+      font-family: var(--font-chalk);
+      font-size: 1.2rem;
+      color: var(--chalk-white);
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+    }
+
+    .nfl-xo-play-switcher {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .nfl-xo-play-btn {
+      background: rgba(244, 244, 240, 0.04);
+      border: 1px dashed rgba(244, 244, 240, 0.32);
+      color: var(--chalk-muted);
+      font-family: var(--font-athletic);
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 0.26rem 0.58rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .nfl-xo-play-btn:hover {
+      border-color: var(--chalk-white);
+      color: var(--chalk-white);
+    }
+
+    .nfl-xo-play-btn.active {
+      background: rgba(247, 208, 70, 0.15);
+      border-color: var(--chalk-yellow);
+      color: var(--chalk-yellow);
+    }
+
+    .nfl-xo-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 1fr;
+      gap: 1.1rem;
+      align-items: start;
+    }
+
+    .nfl-xo-board-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .nfl-xo-stage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      background: rgba(4, 7, 5, 0.78);
+      border: 1px dashed rgba(244, 244, 240, 0.2);
+      border-radius: 8px;
+      padding: 0.38rem 0.6rem;
+    }
+
+    .nfl-xo-stage-steps {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.32rem;
+    }
+
+    .nfl-xo-stage-btn {
+      background: transparent;
+      border: 1px dashed rgba(244, 244, 240, 0.25);
+      color: var(--chalk-muted);
+      font-family: var(--font-athletic);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.22rem 0.52rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .nfl-xo-stage-btn:hover {
+      color: var(--chalk-white);
+      border-color: rgba(244, 244, 240, 0.55);
+    }
+
+    .nfl-xo-stage-btn.active {
+      background: rgba(247, 208, 70, 0.18);
+      border-color: var(--chalk-yellow);
+      color: var(--chalk-yellow);
+    }
+
+    .nfl-xo-replay-btn {
+      background: rgba(91, 192, 190, 0.12);
+      border: 1px dashed var(--chalk-blue);
+      color: var(--chalk-blue);
+      font-family: var(--font-athletic);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .nfl-xo-replay-btn:hover {
+      background: var(--chalk-blue);
+      color: #060a08;
+    }
+
+    .nfl-xo-field-frame {
+      width: 100%;
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(16, 26, 21, 0.95) 0%, rgba(6, 10, 8, 0.99) 100%);
+      border: 1.5px dashed rgba(244, 244, 240, 0.35);
+      border-radius: 9px;
+      padding: 0.35rem;
+      position: relative;
+      overflow: hidden;
     }
 
     .nfl-history-chalk-svg {
-      width: 280px;
-      height: 68px;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 680 / 380;
       display: block;
       overflow: visible;
     }
 
-    .nfl-history-caption {
-      font-family: var(--font-athletic);
-      font-size: 0.68rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: rgba(244, 244, 240, 0.52);
-      text-align: center;
-      line-height: 1.25;
-      min-height: 14px;
+    /* Animated X, O, and Football Tokens Inside the Chalkboard SVG */
+    .xo-token-group {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
 
-    .nfl-history-caption strong {
-      color: rgba(247, 208, 70, 0.72);
+    .xo-ball-group {
+      transition: transform 0.78s cubic-bezier(0.25, 0.95, 0.35, 1), opacity 0.25s ease;
+      will-change: transform;
+    }
+
+    .xo-route-path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .xo-route-path.is-visible {
+      stroke-dashoffset: 0;
+    }
+
+    .xo-dashed-path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 6 5;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    .xo-dashed-path.is-visible {
+      opacity: 0.88;
+    }
+
+    .xo-curved-pass {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      opacity: 0;
+      transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .xo-curved-pass.is-visible {
+      stroke-dashoffset: 0;
+      opacity: 0.96;
+    }
+
+    .xo-key-moment-ring {
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      opacity: 0;
+      transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .xo-key-moment-ring.is-visible {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+
+    .nfl-xo-stage-caption-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding: 0.45rem 0.7rem;
+      background: rgba(247, 208, 70, 0.07);
+      border-left: 3px solid var(--chalk-yellow);
+      border-radius: 0 6px 6px 0;
+      font-size: 0.78rem;
+      color: var(--chalk-white);
+      min-height: 36px;
+    }
+
+    .nfl-xo-legend-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.7rem;
+      color: var(--chalk-muted);
+      padding: 0.15rem 0.2rem;
+    }
+
+    /* Right Column: Tactical Position Information Panel */
+    .nfl-xo-panel-col {
+      background: rgba(5, 9, 7, 0.88);
+      border: 1px dashed rgba(244, 244, 240, 0.24);
+      border-radius: 9px;
+      padding: 0.8rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .nfl-xo-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px dashed rgba(244, 244, 240, 0.16);
+    }
+
+    .nfl-xo-meta-box {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px dashed rgba(244, 244, 240, 0.16);
+      border-radius: 6px;
+      padding: 0.35rem 0.55rem;
+    }
+
+    .nfl-xo-meta-label {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--chalk-muted);
       font-weight: 700;
+      display: block;
+    }
+
+    .nfl-xo-meta-val {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--chalk-white);
+      line-height: 1.25;
+    }
+
+    .nfl-xo-table-scroll {
+      max-height: 225px;
+      overflow-y: auto;
+      border: 1px solid rgba(244, 244, 240, 0.12);
+      border-radius: 6px;
+      background: rgba(3, 6, 4, 0.75);
+    }
+
+    .nfl-xo-pos-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.73rem;
+      text-align: left;
+    }
+
+    .nfl-xo-pos-table th {
+      position: sticky;
+      top: 0;
+      background: #0b120e;
+      color: var(--chalk-yellow);
+      font-family: var(--font-athletic);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 0.36rem 0.55rem;
+      border-bottom: 1px dashed rgba(244, 244, 240, 0.25);
+      z-index: 1;
+    }
+
+    .nfl-xo-pos-table td {
+      padding: 0.3rem 0.55rem;
+      border-bottom: 1px dashed rgba(244, 244, 240, 0.1);
+      color: rgba(244, 244, 240, 0.88);
+      vertical-align: top;
+      line-height: 1.32;
+    }
+
+    .nfl-xo-pos-table td.pos-code-cell {
+      font-family: var(--font-athletic);
+      font-weight: 800;
+      color: var(--chalk-white);
+      white-space: nowrap;
+      width: 58px;
+    }
+
+    .nfl-xo-pos-table tr.row-highlight td {
+      background: rgba(247, 208, 70, 0.08);
+      color: var(--chalk-yellow);
+    }
+
+    .nfl-xo-pos-table tr.row-defense td.pos-code-cell {
+      color: var(--chalk-red);
+    }
+
+    .nfl-xo-significance-box {
+      padding: 0.48rem 0.65rem;
+      background: rgba(91, 192, 190, 0.08);
+      border-left: 3px solid var(--chalk-blue);
+      border-radius: 0 6px 6px 0;
+      font-size: 0.74rem;
+      color: rgba(244, 244, 240, 0.92);
+      line-height: 1.38;
+    }
+
+    .nfl-xo-accuracy-note {
+      font-size: 0.66rem;
+      color: var(--chalk-muted);
+      font-style: italic;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 980px) {
+      .nfl-xo-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* SVG Stroke Drawing Physics */
@@ -2470,13 +2807,14 @@
         transition-duration: 0.65s !important;
       }
       .nfl-history-margin-bar {
-        justify-content: center;
-        min-height: 96px;
-        padding: 0.25rem 1rem;
+        padding: 0.5rem 1rem 0.85rem;
       }
       .nfl-history-chalk-card {
-        width: 270px;
-        min-height: 86px;
+        width: 100%;
+        padding: 0.75rem;
+      }
+      .nfl-xo-meta-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -2485,6 +2823,12 @@
       .chalk-stick-actor {
         display: none !important;
       }
+      .xo-token-group,
+      .xo-ball-group,
+      .xo-route-path,
+      .xo-dashed-path,
+      .xo-curved-pass,
+      .xo-key-moment-ring,
       .chalk-headline-underline path,
       .chalk-divider-svg .chalk-draw-stroke,
       .chalk-section-diagram .chalk-sketch-line,
@@ -2575,27 +2919,28 @@
         <span>O</span>
       </div>
 
-      <!-- Scroll-Sketched Football Play Diagram in Hero Backdrop -->
+      <!-- Scroll-Sketched Football Play Diagram in Hero Backdrop (X = Offense, O = Defense) -->
       <svg class="chalk-section-diagram chalk-diagram-hero" data-chalk-draw viewBox="0 0 460 250" aria-hidden="true">
         <!-- Yard-line hash marks -->
         <path class="chalk-sketch-line chalk-step-1" pathLength="1" stroke="rgba(244,244,240,0.28)" stroke-width="1.8" d="M 25 190 L 435 190 M 75 184 L 75 196 M 145 184 L 145 196 M 215 184 L 215 196 M 285 184 L 285 196 M 355 184 L 355 196" />
-        <!-- Offensive O tokens along line of scrimmage -->
-        <circle class="chalk-sketch-line chalk-step-1" pathLength="1" cx="95" cy="206" r="11" stroke="rgba(244,244,240,0.75)" stroke-width="2.4" />
-        <circle class="chalk-sketch-line chalk-step-1" pathLength="1" cx="185" cy="206" r="11" stroke="rgba(244,244,240,0.75)" stroke-width="2.4" />
-        <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="235" cy="206" r="11" stroke="rgba(244,244,240,0.75)" stroke-width="2.4" />
-        <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="235" cy="234" r="10" stroke="rgba(247,208,70,0.85)" stroke-width="2.4" />
-        <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="350" cy="208" r="11" stroke="rgba(244,244,240,0.75)" stroke-width="2.4" />
-        <!-- Defensive X tokens in Cover-2 shell -->
-        <path class="chalk-sketch-line chalk-step-2" pathLength="1" stroke="rgba(232,93,86,0.78)" stroke-width="2.4" d="M 85 152 L 105 172 M 105 152 L 85 172 M 195 142 L 215 162 M 215 142 L 195 162 M 340 152 L 360 172 M 360 152 L 340 172 M 265 68 L 285 88 M 285 68 L 265 88" />
+        <!-- Offensive X tokens along line of scrimmage & backfield -->
+        <path class="chalk-sketch-line chalk-step-1" pathLength="1" stroke="rgba(244,244,240,0.85)" stroke-width="2.4" d="M 86 197 L 104 215 M 104 197 L 86 215 M 176 197 L 194 215 M 194 197 L 176 215 M 226 197 L 244 215 M 244 197 L 226 215 M 341 199 L 359 217 M 359 199 L 341 217" />
+        <!-- Highlighted Offensive QB/Ball Carrier X token -->
+        <path class="chalk-sketch-line chalk-step-2" pathLength="1" stroke="rgba(247,208,70,0.9)" stroke-width="2.5" d="M 226 225 L 244 243 M 244 225 L 226 243" />
+        <!-- Defensive O tokens in Cover-2 shell -->
+        <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="95" cy="162" r="10" stroke="rgba(244,244,240,0.72)" stroke-width="2.2" />
+        <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="205" cy="152" r="10" stroke="rgba(244,244,240,0.72)" stroke-width="2.2" />
+        <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="350" cy="162" r="10" stroke="rgba(244,244,240,0.72)" stroke-width="2.2" />
+        <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="275" cy="78" r="10" stroke="rgba(232,93,86,0.78)" stroke-width="2.2" />
         <!-- Pre-snap motion dashed arc -->
-        <path class="chalk-sketch-dashed chalk-step-3" stroke="rgba(91,192,190,0.82)" stroke-width="2.2" d="M 350 208 Q 295 235 268 208" />
-        <!-- Primary Deep Post Route (Yellow Chalk) -->
-        <path class="chalk-sketch-line chalk-step-3" pathLength="1" stroke="rgba(247,208,70,0.92)" stroke-width="2.8" d="M 95 193 L 95 108 L 208 42 M 191 40 L 210 41 L 202 58" />
-        <!-- Slot Corner / Dig Combination Route (White Chalk) -->
-        <path class="chalk-sketch-line chalk-step-4" pathLength="1" stroke="rgba(244,244,240,0.85)" stroke-width="2.4" d="M 268 195 L 268 118 L 385 118 M 372 110 L 387 118 L 372 126" />
-        <!-- RB Flat Checkdown Route (Blue Chalk) -->
-        <path class="chalk-sketch-line chalk-step-5" pathLength="1" stroke="rgba(91,192,190,0.85)" stroke-width="2.3" d="M 245 234 Q 315 230 398 176 M 384 174 L 400 175 L 393 189" />
-        <text class="chalk-sketch-label chalk-step-6" x="225" y="26" font-size="13">ALL-22 CONCEPT • POST / DIG READ</text>
+        <path class="chalk-sketch-dashed chalk-step-3" stroke="rgba(244,244,240,0.75)" stroke-width="2.1" d="M 350 208 Q 295 235 268 208" />
+        <!-- Primary Deep Post Route (Yellow Chalk Solid Arrow) -->
+        <path class="chalk-sketch-line chalk-step-3" pathLength="1" stroke="rgba(247,208,70,0.92)" stroke-width="2.6" d="M 95 193 L 95 108 L 208 42 M 191 40 L 210 41 L 202 58" />
+        <!-- Slot Dig Route (White Chalk Solid Arrow) -->
+        <path class="chalk-sketch-line chalk-step-4" pathLength="1" stroke="rgba(244,244,240,0.85)" stroke-width="2.3" d="M 268 195 L 268 118 L 385 118 M 372 110 L 387 118 L 372 126" />
+        <!-- Curved Pass Route Arrow -->
+        <path class="chalk-sketch-line chalk-step-5" pathLength="1" stroke="rgba(247,208,70,0.78)" stroke-width="2.1" d="M 245 234 Q 315 230 398 176 M 384 174 L 400 175 L 393 189" />
+        <text class="chalk-sketch-label chalk-step-6" x="215" y="26" font-size="12.5">X = OFFENSE • O = DEFENSE • POST-DIG</text>
       </svg>
 
       <div class="container">
@@ -2668,13 +3013,13 @@
          3. YOUTUBE MEDIA HUB: "LATEST VIDEO" (16:9) & "LATEST SHORT" (9:16)
          ====================================================================== -->
     <section class="section-block" id="film-room">
-      <!-- Scroll-Sketched Film Study Coverage Read Diagram -->
+      <!-- Scroll-Sketched Film Study Coverage Read Diagram (X = Offense, O = Defense) -->
       <svg class="chalk-section-diagram chalk-diagram-film" data-chalk-draw viewBox="0 0 360 150" aria-hidden="true">
-        <ellipse class="chalk-sketch-dashed chalk-step-1" cx="115" cy="54" rx="58" ry="26" stroke="rgba(91,192,190,0.65)" stroke-width="2" />
-        <ellipse class="chalk-sketch-dashed chalk-step-2" cx="255" cy="54" rx="58" ry="26" stroke="rgba(91,192,190,0.65)" stroke-width="2" />
-        <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="182" cy="122" r="10" stroke="rgba(247,208,70,0.85)" stroke-width="2.3" />
-        <path class="chalk-sketch-line chalk-step-3" pathLength="1" stroke="rgba(247,208,70,0.85)" stroke-width="2.4" d="M 176 112 Q 145 86 118 62 M 116 74 L 117 60 L 130 64" />
-        <path class="chalk-sketch-line chalk-step-4" pathLength="1" stroke="rgba(244,244,240,0.75)" stroke-width="2.1" d="M 188 112 Q 220 86 250 62 M 238 64 L 252 60 L 249 74" />
+        <circle class="chalk-sketch-line chalk-step-1" pathLength="1" cx="115" cy="54" r="9" stroke="rgba(244,244,240,0.72)" stroke-width="2" />
+        <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="255" cy="54" r="9" stroke="rgba(244,244,240,0.72)" stroke-width="2" />
+        <path class="chalk-sketch-line chalk-step-2" pathLength="1" stroke="rgba(247,208,70,0.88)" stroke-width="2.3" d="M 174 114 L 190 130 M 190 114 L 174 130" />
+        <path class="chalk-sketch-line chalk-step-3" pathLength="1" stroke="rgba(247,208,70,0.85)" stroke-width="2.3" d="M 176 112 Q 145 86 118 66 M 116 78 L 117 64 L 130 68" />
+        <path class="chalk-sketch-line chalk-step-4" pathLength="1" stroke="rgba(244,244,240,0.78)" stroke-width="2.1" d="M 188 112 Q 220 86 250 66 M 238 68 L 252 64 L 249 78" />
         <text class="chalk-sketch-label chalk-step-5" x="88" y="20" font-size="11.5">COVER-2 DEEP HALVES • FILM STUDY</text>
       </svg>
 
@@ -2877,10 +3222,10 @@
 
 
     <section class="section-block" id="writing">
-      <!-- Scroll-Sketched Press Box Transition & Court Diagram -->
+      <!-- Scroll-Sketched Press Box Transition & Court Diagram (X = Offense, O = Defense) -->
       <svg class="chalk-section-diagram chalk-diagram-writing" data-chalk-draw viewBox="0 0 340 135" aria-hidden="true">
-        <circle class="chalk-sketch-line chalk-step-1" pathLength="1" cx="72" cy="72" r="11" stroke="rgba(244,244,240,0.72)" stroke-width="2.2" />
-        <path class="chalk-sketch-line chalk-step-2" pathLength="1" stroke="rgba(232,93,86,0.75)" stroke-width="2.2" d="M 148 38 L 164 54 M 164 38 L 148 54" />
+        <path class="chalk-sketch-line chalk-step-1" pathLength="1" stroke="rgba(244,244,240,0.82)" stroke-width="2.2" d="M 64 64 L 80 80 M 80 64 L 64 80" />
+        <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="156" cy="46" r="9" stroke="rgba(232,93,86,0.78)" stroke-width="2.2" />
         <path class="chalk-sketch-line chalk-step-3" pathLength="1" stroke="rgba(247,208,70,0.88)" stroke-width="2.4" d="M 85 70 C 145 68, 178 32, 265 44 M 252 36 L 267 44 L 251 52" />
         <text class="chalk-sketch-label chalk-step-4" x="74" y="114" font-size="11.5">PRESS BOX NOTEBOOK • TRANSITION</text>
       </svg>
@@ -2935,13 +3280,12 @@
 
 
     <section class="section-block" id="predictions">
-      <!-- Scroll-Sketched Red-Zone Blitz & Vegas Spread Diagram -->
+      <!-- Scroll-Sketched Red-Zone Blitz & Vegas Spread Diagram (X = Offense, O = Defense) -->
       <svg class="chalk-section-diagram chalk-diagram-predictions" data-chalk-draw viewBox="0 0 360 145" aria-hidden="true">
-        <circle class="chalk-sketch-line chalk-step-1" pathLength="1" cx="110" cy="98" r="10" stroke="rgba(244,244,240,0.75)" stroke-width="2.2" />
-        <circle class="chalk-sketch-line chalk-step-1" pathLength="1" cx="180" cy="98" r="10" stroke="rgba(244,244,240,0.75)" stroke-width="2.2" />
-        <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="250" cy="98" r="10" stroke="rgba(244,244,240,0.75)" stroke-width="2.2" />
-        <path class="chalk-sketch-line chalk-step-2" pathLength="1" stroke="rgba(232,93,86,0.85)" stroke-width="2.3" d="M 136 42 L 152 58 M 152 42 L 136 58 M 208 42 L 224 58 M 224 42 L 208 58" />
-        <path class="chalk-sketch-line chalk-step-3" pathLength="1" stroke="rgba(232,93,86,0.88)" stroke-width="2.4" d="M 144 62 L 144 114 M 136 102 L 144 116 L 152 102" />
+        <path class="chalk-sketch-line chalk-step-1" pathLength="1" stroke="rgba(244,244,240,0.82)" stroke-width="2.2" d="M 102 90 L 118 106 M 118 90 L 102 106 M 172 90 L 188 106 M 188 90 L 172 106 M 242 90 L 258 106 M 258 90 L 242 106" />
+        <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="144" cy="50" r="9" stroke="rgba(232,93,86,0.82)" stroke-width="2.2" />
+        <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="216" cy="50" r="9" stroke="rgba(232,93,86,0.82)" stroke-width="2.2" />
+        <path class="chalk-sketch-dashed chalk-step-3" stroke="rgba(232,93,86,0.88)" stroke-width="2.2" d="M 144 62 L 144 114 M 136 102 L 144 116 L 152 102" />
         <path class="chalk-sketch-line chalk-step-4" pathLength="1" stroke="rgba(247,208,70,0.9)" stroke-width="2.4" d="M 250 85 Q 255 44 318 32 M 305 26 L 320 32 L 308 42" />
         <text class="chalk-sketch-label chalk-step-5" x="92" y="22" font-size="11.5">A-GAP PRESSURE • HOT ROUTE LOCK</text>
       </svg>
@@ -3017,12 +3361,12 @@
 
 
     <section class="section-block" id="bio">
-      <!-- Scroll-Sketched Scouting Report Clipboard & X/O Diagram -->
+      <!-- Scroll-Sketched Scouting Report Clipboard & X/O Diagram (X = Offense, O = Defense) -->
       <svg class="chalk-section-diagram chalk-diagram-bio" data-chalk-draw viewBox="0 0 340 135" aria-hidden="true">
-        <circle class="chalk-sketch-line chalk-step-1" pathLength="1" cx="78" cy="84" r="11" stroke="rgba(247,208,70,0.85)" stroke-width="2.3" />
+        <path class="chalk-sketch-line chalk-step-1" pathLength="1" stroke="rgba(247,208,70,0.88)" stroke-width="2.3" d="M 70 76 L 86 92 M 86 76 L 70 92" />
         <path class="chalk-sketch-line chalk-step-2" pathLength="1" stroke="rgba(244,244,240,0.78)" stroke-width="2.3" d="M 92 80 Q 160 36 248 52 M 234 43 L 250 52 L 233 59" />
-        <path class="chalk-sketch-line chalk-step-3" pathLength="1" stroke="rgba(91,192,190,0.75)" stroke-width="2.2" d="M 262 42 L 278 58 M 278 42 L 262 58" />
-        <text class="chalk-sketch-label chalk-step-4" x="72" y="24" font-size="11.5">SCOUTING REPORT • MIC &amp; BOARD</text>
+        <circle class="chalk-sketch-line chalk-step-3" pathLength="1" cx="270" cy="50" r="9.5" stroke="rgba(244,244,240,0.75)" stroke-width="2.2" />
+        <text class="chalk-sketch-label chalk-step-4" x="72" y="24" font-size="11.5">SCOUTING REPORT • X &amp; O BOARD</text>
       </svg>
 
       <div class="container">
@@ -7940,121 +8284,408 @@
       });
 
       /* ========================================================================
-         8. NON-INTRUSIVE CHALK-DRAWING SCROLL EXPERIENCE & NFL HISTORY PLAYS
-            - Never blocks, slows, or hides content.
-            - Draws small background illustrations, dividers & session-unique
-              NFL History Plays in reserved decorative margin spaces.
-            - Shows a small chalk stick ONLY while an illustration is actively drawing.
-            - Audio is OFF by default and stops immediately when drawing ends or
-              scrolls out of view.
+         8. ADVANCED NFL HISTORICAL X'S & O'S PLAYBOOK ANIMATION ENGINE
+            - Exclusively traditional football X's (11 Offense) & O's (11 Defense)
+            - No human figures, silhouettes, or jerseys
+            - 4-Stage Sequence:
+              Stage 1: Pre-Snap Formation
+              Stage 2: Snap
+              Stage 3: Play Execution
+              Stage 4: Key Moment
+            - Complete 11-on-11 Position Information Panel & Non-Repeating Session Plays
          ======================================================================== */
       const NFL_HISTORY_CHALK_PLAYS = [
-        {
-          id: "the_catch_1981",
-          title: "“The Catch” • Montana to Clark",
-          context: "1981 NFC Title • Sprint Right Option",
-          svgContent: `
-            <path class="chalk-sketch-line chalk-step-1" pathLength="1" stroke="rgba(244,244,240,0.28)" stroke-width="1.4" d="M 12 52 L 268 52 M 70 48 L 70 56 M 140 48 L 140 56 M 210 48 L 210 56" />
-            <circle class="chalk-sketch-line chalk-step-1" pathLength="1" cx="135" cy="57" r="5.5" stroke="rgba(247,208,70,0.85)" stroke-width="1.8" />
-            <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="178" cy="52" r="5.5" stroke="rgba(244,244,240,0.8)" stroke-width="1.8" />
-            <path class="chalk-sketch-line chalk-step-2" pathLength="1" stroke="rgba(232,93,86,0.75)" stroke-width="1.8" d="M 173 32 L 183 42 M 183 32 L 173 42 M 228 16 L 238 26 M 238 16 L 228 26" />
-            <path class="chalk-sketch-dashed chalk-step-3" stroke="rgba(247,208,70,0.85)" stroke-width="1.8" d="M 141 58 Q 190 62 226 48" />
-            <path class="chalk-sketch-line chalk-step-4" pathLength="1" stroke="rgba(244,244,240,0.9)" stroke-width="2" d="M 178 45 L 178 14 L 252 14 M 244 9 L 254 14 L 244 19" />
-            <path class="chalk-sketch-dashed chalk-step-5" stroke="rgba(91,192,190,0.85)" stroke-width="1.7" d="M 226 46 L 250 17" />
-          `
-        },
+        /* ----------------------------------------------------------------------
+           A. THE PHILLY SPECIAL (Super Bowl LII • Feb 4, 2018)
+           ---------------------------------------------------------------------- */
         {
           id: "philly_special_sblii",
-          title: "“Philly Special” • Burton to Foles",
-          context: "Super Bowl LII • 4th & Goal Direct Snap",
-          svgContent: `
-            <path class="chalk-sketch-line chalk-step-1" pathLength="1" stroke="rgba(244,244,240,0.28)" stroke-width="1.4" d="M 12 48 L 268 48" />
-            <circle class="chalk-sketch-line chalk-step-1" pathLength="1" cx="140" cy="48" r="5.5" stroke="rgba(244,244,240,0.8)" stroke-width="1.8" />
-            <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="164" cy="56" r="5.5" stroke="rgba(247,208,70,0.88)" stroke-width="1.8" />
-            <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="122" cy="60" r="5.5" stroke="rgba(91,192,190,0.85)" stroke-width="1.8" />
-            <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="56" cy="48" r="5.5" stroke="rgba(244,244,240,0.8)" stroke-width="1.8" />
-            <path class="chalk-sketch-dashed chalk-step-3" stroke="rgba(91,192,190,0.85)" stroke-width="1.8" d="M 136 50 L 124 58 L 76 58" />
-            <path class="chalk-sketch-line chalk-step-4" pathLength="1" stroke="rgba(247,208,70,0.9)" stroke-width="2" d="M 170 54 Q 214 44 242 15 M 233 14 L 244 13 L 241 23" />
-            <path class="chalk-sketch-dashed chalk-step-5" stroke="rgba(244,244,240,0.85)" stroke-width="1.7" d="M 58 50 Q 95 65 236 18" />
-          `
+          shortTab: "Philly Special ('18)",
+          title: "The Philly Special",
+          yearMatchup: "Super Bowl LII (Feb 4, 2018) • Eagles vs. Patriots",
+          situation: "4th & Goal at NE 1-Yard Line • 0:38 2Q",
+          offensiveFormation: "Unbalanced Shotgun Trey Right (Direct Snap Package)",
+          defensiveAlignment: "Patriots Goal-Line 6-2 Box / Man-to-Man Coverage",
+          accuracyNote: "Documented 11-on-11 alignment from Super Bowl LII All-22 game tape; blocking & coverage paths are illustrative chalkboard approximations.",
+          fieldMode: "goalline",
+          stageDescriptions: [
+            "Stage 1 (Pre-Snap): Eagles align in shotgun at the NE 1. QB Nick Foles motions from behind C Jason Kelce to stand behind RT Lane Johnson.",
+            "Stage 2 (Snap): C Jason Kelce snaps directly to RB Corey Clement moving left; OL engages goal-line blocks and QB Foles slips past the right edge.",
+            "Stage 3 (Execution): RB Clement sweeps left and tosses a lateral to TE Trey Burton reversing right; Burton sets and lofts a curved pass to the right flat.",
+            "Stage 4 (Key Moment): Uncovered QB Nick Foles catches Burton's pass in the right end zone for a fourth-down Super Bowl touchdown."
+          ],
+          keyMoment: {
+            cx: 565,
+            cy: 64,
+            r: 22,
+            color: "#f7d046",
+            label: "TD! QB FOLES CATCH IN RIGHT END ZONE",
+            significance: "First time in Super Bowl history a quarterback caught a touchdown pass, giving Philadelphia a 22–12 halftime lead en route to their first Lombardi Trophy."
+          },
+          ballStages: [
+            [330, 235], // Stage 1: On LOS at C Kelce
+            [302, 292], // Stage 2: Direct snap to RB Clement
+            [248, 272], // Stage 3: Lateral toss in hands of TE Burton rolling right
+            [565, 64]   // Stage 4: Caught by QB Foles in right end zone
+          ],
+          passes: [
+            { minStage: 2, d: "M 330 235 L 302 292", type: "dashed", color: "rgba(247,208,70,0.85)" },
+            { minStage: 3, d: "M 272 288 Q 252 290 248 272", type: "curved", color: "rgba(247,208,70,0.9)" },
+            { minStage: 3, d: "M 254 268 Q 415 135 554 68 M 542 66 L 556 67 L 548 79", type: "curved", color: "#f7d046" }
+          ],
+          offense: [
+            { pos: "QB", player: "Nick Foles", highlight: true, pathType: "route", pathD: "M 396 266 Q 485 245 565 64 M 555 74 L 565 62 L 571 75", stages: [[396, 266], [442, 224], [522, 128], [565, 64]], assignment: "Starts behind center, motions behind RT, leaks uncovered into right end zone as receiver" },
+            { pos: "C", player: "Jason Kelce", highlight: false, pathType: "block", pathD: "M 330 235 L 330 208", stages: [[330, 235], [330, 218], [330, 212], [330, 210]], assignment: "Executes blind direct snap to RB Clement, then blocks interior NT" },
+            { pos: "RB", player: "Corey Clement", highlight: true, pathType: "route", pathD: "M 340 296 Q 290 296 235 280", stages: [[340, 296], [302, 292], [255, 285], [225, 278]], assignment: "Receives direct snap from Kelce, sweeps left, and pitches underhand lateral to TE Burton" },
+            { pos: "TE", player: "Trey Burton", highlight: true, pathType: "route", pathD: "M 198 252 Q 225 278 258 268", stages: [[198, 252], [218, 266], [248, 272], [268, 266]], assignment: "Starts on left wing, reverses right to take Clement's lateral, throws TD pass to Foles" },
+            { pos: "WR1", player: "Alshon Jeffery", highlight: false, pathType: "route", pathD: "M 76 235 L 76 118 L 118 85", stages: [[76, 235], [76, 178], [92, 118], [116, 86]], assignment: "Checks alignment with official, runs left end-zone slant/fade to hold CB1 Gilmore" },
+            { pos: "WR2", player: "Nelson Agholor", highlight: false, pathType: "block", pathD: "M 142 246 L 142 204", stages: [[142, 246], [142, 222], [140, 210], [140, 206]], assignment: "Aligns in left slot; stalk-blocks/occupies Patriots slot defender on left perimeter" },
+            { pos: "WR3", player: "Torrey Smith", highlight: false, pathType: "route", pathD: "M 605 235 L 605 145 L 510 145", stages: [[605, 235], [605, 185], [555, 148], [512, 145]], assignment: "Splits wide right; runs shallow drag inside to clear right flat for Foles" },
+            { pos: "LT", player: "Halapoulivaati Vaitai", highlight: false, pathType: "block", pathD: "M 242 235 L 242 206", stages: [[242, 235], [242, 218], [240, 210], [240, 208]], assignment: "Sets left edge pass/run protection against Patriots defensive end" },
+            { pos: "LG", player: "Stefen Wisniewski", highlight: false, pathType: "block", pathD: "M 286 235 L 286 206", stages: [[286, 235], [286, 218], [285, 210], [285, 208]], assignment: "Blocks interior defensive tackle to seal backfield action" },
+            { pos: "RG", player: "Brandon Brooks", highlight: false, pathType: "block", pathD: "M 374 235 L 374 206", stages: [[374, 235], [374, 218], [374, 210], [374, 208]], assignment: "Anchors right B-gap protection against Patriots interior rush" },
+            { pos: "RT", player: "Lane Johnson", highlight: false, pathType: "block", pathD: "M 418 235 L 418 206", stages: [[418, 235], [418, 218], [416, 210], [416, 208]], assignment: "Seals right edge defender while Foles releases behind him into flat" }
+          ],
+          defense: [
+            { pos: "CB1", player: "Stephon Gilmore", highlight: false, pathD: "M 76 190 L 96 92", stages: [[76, 190], [78, 152], [88, 114], [104, 92]], assignment: "Man coverage on WR1 Alshon Jeffery on left perimeter" },
+            { pos: "CB2", player: "Eric Rowe", highlight: false, pathD: "M 142 195 L 142 204", stages: [[142, 195], [142, 202], [142, 204], [144, 204]], assignment: "Occupied by WR2 Agholor on left slot perimeter" },
+            { pos: "DE1", player: "Trey Flowers", highlight: false, pathD: "M 226 205 L 222 232", stages: [[226, 205], [224, 218], [220, 232], [224, 238]], assignment: "Left defensive end; flows toward Clement/Burton backfield action" },
+            { pos: "DT1", player: "Lawrence Guy", highlight: false, pathD: "M 284 205 L 284 212", stages: [[284, 205], [284, 210], [284, 212], [284, 212]], assignment: "Interior goal-line rush occupied by LG Wisniewski" },
+            { pos: "NT", player: "Malcom Brown", highlight: false, pathD: "M 330 202 L 330 210", stages: [[330, 202], [330, 208], [330, 210], [330, 210]], assignment: "Nose tackle engaged at line of scrimmage by C Kelce" },
+            { pos: "DT2", player: "Adam Butler", highlight: false, pathD: "M 376 205 L 376 212", stages: [[376, 205], [376, 210], [376, 212], [376, 212]], assignment: "Interior rush engaged by RG Brooks" },
+            { pos: "DE2", player: "James Harrison", highlight: false, pathD: "M 426 205 L 418 214", stages: [[426, 205], [420, 212], [412, 216], [408, 214]], assignment: "Right edge defender sealed inside by RT Lane Johnson" },
+            { pos: "LB1", player: "Elandon Roberts", highlight: false, pathD: "M 265 178 L 245 218", stages: [[265, 178], [254, 198], [244, 216], [250, 218]], assignment: "Bites left on Clement's direct-snap sweep action" },
+            { pos: "LB2", player: "Kyle Van Noy", highlight: false, pathD: "M 365 178 L 325 205", stages: [[365, 178], [342, 194], [326, 204], [360, 185]], assignment: "Steps left toward direct-snap flow before spotting reversal" },
+            { pos: "SS", player: "Patrick Chung", highlight: true, pathD: "M 465 176 L 528 96", stages: [[465, 176], [452, 176], [488, 138], [532, 94]], assignment: "Drawn inside by WR3 Smith's drag; arrives late chasing Foles in right end zone" },
+            { pos: "FS", player: "Devin McCourty", highlight: false, pathD: "M 588 184 L 508 148", stages: [[588, 184], [562, 165], [532, 150], [520, 140]], assignment: "Follows WR3 Torrey Smith inside across the formation, vacating right corner" }
+          ]
         },
-        {
-          id: "65_toss_power_trap_sbiv",
-          title: "“65 Toss Power Trap” • Chiefs Goal-Line",
-          context: "Super Bowl IV • Hank Stram Pulling Guard Trap",
-          svgContent: `
-            <path class="chalk-sketch-line chalk-step-1" pathLength="1" stroke="rgba(244,244,240,0.28)" stroke-width="1.4" d="M 15 44 L 265 44" />
-            <circle class="chalk-sketch-line chalk-step-1" pathLength="1" cx="115" cy="44" r="5.2" stroke="rgba(244,244,240,0.8)" stroke-width="1.8" />
-            <circle class="chalk-sketch-line chalk-step-1" pathLength="1" cx="140" cy="44" r="5.2" stroke="rgba(244,244,240,0.8)" stroke-width="1.8" />
-            <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="165" cy="44" r="5.2" stroke="rgba(91,192,190,0.85)" stroke-width="1.8" />
-            <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="140" cy="61" r="5.5" stroke="rgba(247,208,70,0.9)" stroke-width="1.8" />
-            <path class="chalk-sketch-line chalk-step-2" pathLength="1" stroke="rgba(232,93,86,0.8)" stroke-width="1.8" d="M 102 26 L 112 36 M 112 26 L 102 36 M 152 26 L 162 36 M 162 26 L 152 36" />
-            <path class="chalk-sketch-dashed chalk-step-3" stroke="rgba(91,192,190,0.88)" stroke-width="1.8" d="M 165 50 Q 135 55 110 34" />
-            <path class="chalk-sketch-line chalk-step-4" pathLength="1" stroke="rgba(247,208,70,0.92)" stroke-width="2.1" d="M 134 61 Q 118 52 124 14 M 118 22 L 124 12 L 130 22" />
-          `
-        },
-        {
-          id: "spider_2_y_banana",
-          title: "“Spider 2 Y Banana” • West Coast Flood",
-          context: "Play-Action FB Flat & TE Corner-Post Read",
-          svgContent: `
-            <path class="chalk-sketch-line chalk-step-1" pathLength="1" stroke="rgba(244,244,240,0.28)" stroke-width="1.4" d="M 15 50 L 265 50" />
-            <circle class="chalk-sketch-line chalk-step-1" pathLength="1" cx="125" cy="55" r="5.2" stroke="rgba(244,244,240,0.8)" stroke-width="1.8" />
-            <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="148" cy="61" r="5.2" stroke="rgba(91,192,190,0.88)" stroke-width="1.8" />
-            <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="182" cy="50" r="5.5" stroke="rgba(247,208,70,0.9)" stroke-width="1.8" />
-            <path class="chalk-sketch-line chalk-step-3" pathLength="1" stroke="rgba(247,208,70,0.92)" stroke-width="2" d="M 182 43 L 182 22 Q 212 14 252 16 M 243 11 L 254 16 L 243 21" />
-            <path class="chalk-sketch-line chalk-step-4" pathLength="1" stroke="rgba(91,192,190,0.88)" stroke-width="1.9" d="M 154 61 Q 204 58 248 39 M 239 36 L 250 38 L 243 46" />
-          `
-        },
-        {
-          id: "jet_chip_wasp_sbliv",
-          title: "“Jet Chip Wasp” • Mahomes to Hill",
-          context: "Super Bowl LIV • 3rd & 15 Deep Cross Concept",
-          svgContent: `
-            <path class="chalk-sketch-line chalk-step-1" pathLength="1" stroke="rgba(244,244,240,0.28)" stroke-width="1.4" d="M 15 52 L 265 52" />
-            <circle class="chalk-sketch-line chalk-step-1" pathLength="1" cx="135" cy="60" r="5.2" stroke="rgba(244,244,240,0.8)" stroke-width="1.8" />
-            <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="215" cy="52" r="5.5" stroke="rgba(247,208,70,0.9)" stroke-width="1.8" />
-            <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="72" cy="52" r="5.2" stroke="rgba(91,192,190,0.85)" stroke-width="1.8" />
-            <path class="chalk-sketch-line chalk-step-3" pathLength="1" stroke="rgba(247,208,70,0.92)" stroke-width="2" d="M 215 45 L 215 28 Q 165 14 88 15 M 97 10 L 86 15 L 97 20" />
-            <path class="chalk-sketch-line chalk-step-4" pathLength="1" stroke="rgba(91,192,190,0.85)" stroke-width="1.8" d="M 72 45 L 72 24 L 185 24 M 176 19 L 187 24 L 176 29" />
-          `
-        },
-        {
-          id: "music_city_miracle_1999",
-          title: "“Music City Miracle” • Wycheck to Dyson",
-          context: "1999 AFC Wild Card • Kickoff Throwback Lateral",
-          svgContent: `
-            <path class="chalk-sketch-line chalk-step-1" pathLength="1" stroke="rgba(244,244,240,0.25)" stroke-width="1.3" d="M 15 46 L 265 46" />
-            <circle class="chalk-sketch-line chalk-step-1" pathLength="1" cx="185" cy="56" r="5.2" stroke="rgba(91,192,190,0.85)" stroke-width="1.8" />
-            <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="46" cy="54" r="5.5" stroke="rgba(247,208,70,0.9)" stroke-width="1.8" />
-            <path class="chalk-sketch-dashed chalk-step-3" stroke="rgba(91,192,190,0.88)" stroke-width="1.8" d="M 179 56 L 54 54" />
-            <path class="chalk-sketch-line chalk-step-4" pathLength="1" stroke="rgba(247,208,70,0.92)" stroke-width="2.1" d="M 46 47 L 46 12 M 40 21 L 46 10 L 52 21" />
-            <path class="chalk-sketch-line chalk-step-2" pathLength="1" stroke="rgba(232,93,86,0.75)" stroke-width="1.7" d="M 145 24 L 155 34 M 155 24 L 145 34 M 195 22 L 205 32 M 205 22 L 195 32" />
-          `
-        },
+
+        /* ----------------------------------------------------------------------
+           B. DAVID TYREE'S HELMET CATCH (Super Bowl XLII • Feb 3, 2008)
+           ---------------------------------------------------------------------- */
         {
           id: "helmet_catch_sbxlii",
-          title: "“The Helmet Catch” • Manning to Tyree",
-          context: "Super Bowl XLII • Pocket Escape & Deep Middle Seam",
-          svgContent: `
-            <path class="chalk-sketch-line chalk-step-1" pathLength="1" stroke="rgba(244,244,240,0.28)" stroke-width="1.4" d="M 15 50 L 265 50" />
-            <circle class="chalk-sketch-line chalk-step-1" pathLength="1" cx="140" cy="57" r="5.5" stroke="rgba(247,208,70,0.88)" stroke-width="1.8" />
-            <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="192" cy="50" r="5.5" stroke="rgba(244,244,240,0.85)" stroke-width="1.8" />
-            <path class="chalk-sketch-dashed chalk-step-3" stroke="rgba(247,208,70,0.88)" stroke-width="1.8" d="M 140 57 C 118 64, 165 65, 152 54" />
-            <path class="chalk-sketch-line chalk-step-4" pathLength="1" stroke="rgba(244,244,240,0.9)" stroke-width="2" d="M 192 43 L 192 22 L 142 13 M 151 9 L 140 13 L 149 19" />
-          `
+          shortTab: "Helmet Catch ('08)",
+          title: "David Tyree’s Helmet Catch",
+          yearMatchup: "Super Bowl XLII (Feb 3, 2008) • Giants vs. Patriots",
+          situation: "3rd & 5 at NYG 44-Yard Line • 1:15 4Q",
+          offensiveFormation: "11 Personnel Shotgun Trips Right (76 Union Y-Sail)",
+          defensiveAlignment: "Patriots Nickel 4-Man Rush / Cover-1 Robber",
+          accuracyNote: "Documented 11-on-11 alignment from Super Bowl XLII broadcast & All-22 film; pass-rush escape and secondary paths are illustrative chalkboard approximations.",
+          fieldMode: "midfield",
+          stageDescriptions: [
+            "Stage 1 (Pre-Snap): Giants align in 11-personnel Shotgun Trips Right at their 44-yard line; Patriots show Cover-1 man with two deep safeties.",
+            "Stage 2 (Snap): C Shaun O'Hara snaps to QB Eli Manning; OL & RB Brandon Jacobs engage pass protection as Patriots rush four.",
+            "Stage 3 (Execution): Patriots DL Seymour, Wilfork & Thomas collapse the pocket; Manning spins free at the NYG 34 and launches a 32-yard heave down the middle.",
+            "Stage 4 (Key Moment): WR3 David Tyree leaps at the NE 24 and pins the football against his helmet while contested by SS Rodney Harrison."
+          ],
+          keyMoment: {
+            cx: 356,
+            cy: 82,
+            r: 23,
+            color: "#f7d046",
+            label: "32-YD HELMET CATCH AT NE 24!",
+            significance: "Preserved the Giants' game-winning fourth-quarter drive to upset the undefeated 18–0 Patriots 17–14 in Super Bowl XLII."
+          },
+          ballStages: [
+            [325, 235], // Stage 1: At C O'Hara
+            [325, 294], // Stage 2: Snapped to QB Eli Manning
+            [312, 318], // Stage 3: Manning escapes rush at NYG 34 & releases deep pass
+            [356, 82]   // Stage 4: Secured against helmet by WR3 David Tyree at NE 24
+          ],
+          passes: [
+            { minStage: 2, d: "M 325 235 L 325 294", type: "dashed", color: "rgba(247,208,70,0.8)" },
+            { minStage: 3, d: "M 325 294 C 292 325, 345 335, 312 318", type: "dashed", color: "#f7d046" },
+            { minStage: 3, d: "M 312 318 Q 332 195 355 88 M 348 97 L 355 85 L 361 97", type: "curved", color: "#f7d046" }
+          ],
+          offense: [
+            { pos: "QB", player: "Eli Manning", highlight: true, pathType: "route", pathD: "M 325 294 C 292 325, 345 335, 312 318", stages: [[325, 294], [325, 305], [304, 326], [312, 318]], assignment: "Receives shotgun snap, escapes grasp of 3 Patriots pass rushers, throws 32-yard pass down middle" },
+            { pos: "WR3", player: "David Tyree", highlight: true, pathType: "route", pathD: "M 485 244 L 485 135 Q 425 92 356 82", stages: [[485, 244], [482, 185], [420, 112], [356, 82]], assignment: "Aligns in right slot; runs deep vertical/inside post sit route to NE 24 and makes helmet catch" },
+            { pos: "WR1", player: "Plaxico Burress", highlight: false, pathType: "route", pathD: "M 78 235 L 78 96", stages: [[78, 235], [78, 182], [78, 128], [78, 96]], assignment: "Splits wide left; runs vertical go route down left sideline against CB1 Asante Samuel" },
+            { pos: "WR2", player: "Amani Toomer", highlight: false, pathType: "route", pathD: "M 596 235 L 596 126 L 616 144", stages: [[596, 235], [596, 178], [596, 128], [614, 142]], assignment: "Aligns wide right; runs 15-yard outside comeback route to occupy CB2 Ellis Hobbs" },
+            { pos: "TE", player: "Kevin Boss", highlight: false, pathType: "route", pathD: "M 418 242 L 418 118 L 468 95", stages: [[418, 242], [418, 185], [428, 124], [466, 96]], assignment: "Aligns tight right; runs deep intermediate sail/corner route to clear underneath zone" },
+            { pos: "RB", player: "Brandon Jacobs", highlight: false, pathType: "block", pathD: "M 280 294 L 272 254", stages: [[280, 294], [275, 268], [268, 256], [264, 252]], assignment: "Steps up in interior pass protection to chip blitzing/stunting Patriots front" },
+            { pos: "LT", player: "David Diehl", highlight: false, pathType: "block", pathD: "M 237 235 L 245 276", stages: [[237, 235], [240, 254], [246, 274], [248, 280]], assignment: "Pass-sets on left edge, battling DE Richard Seymour around the arc" },
+            { pos: "LG", player: "Rich Seubert", highlight: false, pathType: "block", pathD: "M 281 235 L 286 272", stages: [[281, 235], [284, 252], [288, 270], [290, 276]], assignment: "Battles interior bull-rush from NT Vince Wilfork" },
+            { pos: "C", player: "Shaun O'Hara", highlight: false, pathType: "block", pathD: "M 325 235 L 325 270", stages: [[325, 235], [325, 250], [324, 268], [322, 274]], assignment: "Snaps ball in shotgun and helps anchor middle pocket against Wilfork/Warren" },
+            { pos: "RG", player: "Chris Snee", highlight: false, pathType: "block", pathD: "M 369 235 L 362 272", stages: [[369, 235], [366, 252], [360, 270], [358, 276]], assignment: "Pass-blocks DE Jarvis Green / Ty Warren on right interior" },
+            { pos: "RT", player: "Kareem McKenzie", highlight: false, pathType: "block", pathD: "M 413 235 L 398 276", stages: [[413, 235], [406, 254], [398, 274], [394, 280]], assignment: "Pass-sets on right tackle against rushing OLB Adalius Thomas" }
+          ],
+          defense: [
+            { pos: "DE1", player: "Richard Seymour", highlight: false, pathD: "M 232 206 Q 245 278 298 310", stages: [[232, 206], [242, 248], [288, 304], [298, 312]], assignment: "Rushes off left edge, grabs Manning's jersey in pocket before Manning breaks free" },
+            { pos: "NT", player: "Vince Wilfork", highlight: false, pathD: "M 318 206 L 315 288", stages: [[318, 206], [318, 244], [315, 282], [314, 292]], assignment: "Pushes center pocket straight back into Manning" },
+            { pos: "DE2", player: "Jarvis Green", highlight: false, pathD: "M 372 206 L 342 296", stages: [[372, 206], [362, 248], [344, 294], [338, 302]], assignment: "Interior rush collapsing right side of pocket; nearly sacks Manning" },
+            { pos: "OLB", player: "Adalius Thomas", highlight: false, pathD: "M 426 206 Q 405 275 348 312", stages: [[426, 206], [412, 248], [358, 304], [344, 312]], assignment: "4th pass rusher off right edge closing around Manning" },
+            { pos: "ILB1", player: "Tedy Bruschi", highlight: false, pathD: "M 295 172 L 305 152", stages: [[295, 172], [298, 162], [304, 154], [310, 148]], assignment: "Drops into underneath middle hook zone, watching QB scramble" },
+            { pos: "ILB2", player: "Junior Seau", highlight: false, pathD: "M 365 172 L 385 150", stages: [[365, 172], [374, 162], [382, 152], [388, 146]], assignment: "Covers right hook/curl underneath TE Boss" },
+            { pos: "CB1", player: "Asante Samuel", highlight: false, pathD: "M 78 186 L 78 92", stages: [[78, 186], [78, 154], [78, 118], [78, 90]], assignment: "Outside man coverage on WR1 Plaxico Burress down left sideline" },
+            { pos: "CB2", player: "Ellis Hobbs", highlight: false, pathD: "M 596 186 L 598 122", stages: [[596, 186], [596, 154], [596, 122], [604, 132]], assignment: "Outside man coverage on WR2 Amani Toomer on right sideline" },
+            { pos: "NCB", player: "Randall Gay", highlight: false, pathD: "M 485 190 L 456 108", stages: [[485, 190], [478, 158], [466, 124], [456, 102]], assignment: "Slot coverage matching TE Boss / WR3 stem on right side" },
+            { pos: "SS", player: "Rodney Harrison", highlight: true, pathD: "M 415 128 L 360 84", stages: [[415, 128], [408, 118], [384, 98], [360, 84]], assignment: "Closes hard on WR3 David Tyree in deep middle and contests catch at NE 24" },
+            { pos: "FS", player: "James Sanders", highlight: false, pathD: "M 265 96 L 336 74", stages: [[265, 96], [278, 86], [308, 78], [336, 74]], assignment: "Deep free safety ranging over top toward middle of field" }
+          ]
         },
+
+        /* ----------------------------------------------------------------------
+           C. MALCOLM BUTLER'S INTERCEPTION (Super Bowl XLIX • Feb 1, 2015)
+           ---------------------------------------------------------------------- */
+        {
+          id: "butler_int_sbxlix",
+          shortTab: "Butler INT ('15)",
+          title: "Malcolm Butler’s Goal-Line Interception",
+          yearMatchup: "Super Bowl XLIX (Feb 1, 2015) • Seahawks vs. Patriots",
+          situation: "2nd & Goal at NE 1-Yard Line • 0:26 4Q",
+          offensiveFormation: "11 Personnel Shotgun Slot Right Stack / Pick-Slant",
+          defensiveAlignment: "Patriots Goal-Line 3-Cornerback Man Alignment",
+          accuracyNote: "Documented 11-on-11 goal-line alignment from Super Bowl XLIX game tape; jam and undercut angles are illustrative chalkboard representations.",
+          fieldMode: "goalline",
+          stageDescriptions: [
+            "Stage 1 (Pre-Snap): Seahawks align in shotgun at the NE 1 with WR2 Kearse and WR3 Lockette stacked right; Patriots counter with 3-CB goal-line man.",
+            "Stage 2 (Snap): C Max Unger snaps to QB Russell Wilson; CB2 Brandon Browner violently jams WR2 Kearse at the line so Kearse cannot pick CB3 Malcolm Butler.",
+            "Stage 3 (Execution): WR3 Ricardo Lockette breaks inside on the quick goal-line slant as Wilson fires; CB3 Butler plants and drives full-speed into the throwing lane.",
+            "Stage 4 (Key Moment): CB3 Malcolm Butler undercuts Lockette at the goal line and makes the game-sealing interception."
+          ],
+          keyMoment: {
+            cx: 484,
+            cy: 172,
+            r: 23,
+            color: "#e85d56",
+            label: "INTERCEPTION! CB3 BUTLER JUMPS SLANT",
+            significance: "Preserved New England's 28–24 Super Bowl XLIX victory with 20 seconds remaining—the most famous goal-line defensive play in NFL history."
+          },
+          ballStages: [
+            [330, 235], // Stage 1: At C Unger
+            [330, 290], // Stage 2: Snapped to QB Russell Wilson
+            [412, 226], // Stage 3: Fired by Wilson toward right slant window
+            [484, 172]  // Stage 4: Intercepted by CB3 Malcolm Butler at goal line
+          ],
+          passes: [
+            { minStage: 2, d: "M 330 235 L 330 290", type: "dashed", color: "rgba(247,208,70,0.8)" },
+            { minStage: 3, d: "M 330 290 Q 410 228 480 175 M 469 175 L 482 173 L 476 185", type: "curved", color: "#e85d56" }
+          ],
+          offense: [
+            { pos: "QB", player: "Russell Wilson", highlight: true, pathType: "route", pathD: "M 330 290 L 334 294", stages: [[330, 290], [332, 292], [334, 292], [334, 292]], assignment: "Catches shotgun snap and immediately fires quick goal-line pass toward WR3 Lockette" },
+            { pos: "WR3", player: "Ricardo Lockette", highlight: true, pathType: "route", pathD: "M 532 242 L 520 202 L 486 174", stages: [[532, 242], [522, 208], [496, 182], [490, 176]], assignment: "Starts in right slot stack; runs quick inside goal-line slant as primary target" },
+            { pos: "WR2", player: "Jermaine Kearse", highlight: false, pathType: "block", pathD: "M 578 235 L 556 205", stages: [[578, 235], [564, 214], [558, 208], [556, 206]], assignment: "Aligns wide right; attempts inside rub/pick for Lockette but is jammed at LOS by Browner" },
+            { pos: "WR1", player: "Doug Baldwin", highlight: false, pathType: "route", pathD: "M 86 235 L 86 168 L 138 140", stages: [[86, 235], [86, 192], [106, 158], [136, 142]], assignment: "Splits wide left; runs back-side slant/fade against CB1 Darrelle Revis" },
+            { pos: "TE", player: "Luke Willson", highlight: false, pathType: "route", pathD: "M 212 240 L 195 162 L 154 126", stages: [[212, 240], [202, 196], [176, 148], [154, 126]], assignment: "Aligns tight left; releases on front-side corner route into left end zone" },
+            { pos: "RB", player: "Marshawn Lynch", highlight: false, pathType: "route", pathD: "M 284 290 Q 210 282 142 245", stages: [[284, 290], [238, 276], [182, 258], [142, 245]], assignment: "Aligns offset left in shotgun; flares toward left flat to draw linebacker attention" },
+            { pos: "LT", player: "Russell Okung", highlight: false, pathType: "block", pathD: "M 246 235 L 246 214", stages: [[246, 235], [246, 222], [246, 216], [246, 214]], assignment: "Quick-set pass protection on left edge" },
+            { pos: "LG", player: "James Carpenter", highlight: false, pathType: "block", pathD: "M 288 235 L 288 214", stages: [[288, 235], [288, 222], [288, 216], [288, 214]], assignment: "Quick-set interior pass protection" },
+            { pos: "C", player: "Max Unger", highlight: false, pathType: "block", pathD: "M 330 235 L 330 214", stages: [[330, 235], [330, 222], [330, 216], [330, 214]], assignment: "Delivers shotgun snap to Wilson and blocks NT Vince Wilfork" },
+            { pos: "RG", player: "J.R. Sweezy", highlight: false, pathType: "block", pathD: "M 372 235 L 372 214", stages: [[372, 235], [372, 222], [372, 216], [372, 214]], assignment: "Blocks right B-gap to keep throwing lane clean" },
+            { pos: "RT", player: "Justin Britt", highlight: false, pathType: "block", pathD: "M 414 235 L 414 214", stages: [[414, 235], [414, 222], [414, 216], [414, 214]], assignment: "Cut/quick-set protection on right edge" }
+          ],
+          defense: [
+            { pos: "CB3", player: "Malcolm Butler", highlight: true, pathD: "M 526 162 L 484 172", stages: [[526, 162], [514, 165], [496, 169], [484, 172]], assignment: "Recognizes stack pick-slant pre-snap; breaks on Wilson's throw and intercepts pass in front of Lockette" },
+            { pos: "CB2", player: "Brandon Browner", highlight: true, pathD: "M 578 196 L 560 206", stages: [[578, 196], [564, 206], [558, 206], [556, 206]], assignment: "Jams WR2 Kearse hard at line of scrimmage, preventing rub screen on Butler" },
+            { pos: "CB1", player: "Darrelle Revis", highlight: false, pathD: "M 86 190 L 128 144", stages: [[86, 190], [88, 174], [108, 156], [130, 144]], assignment: "Press man coverage on WR1 Doug Baldwin on left side" },
+            { pos: "SS", player: "Patrick Chung", highlight: false, pathD: "M 208 192 L 160 132", stages: [[208, 192], [198, 172], [176, 148], [160, 132]], assignment: "Man coverage following TE Luke Willson to left corner" },
+            { pos: "FS", player: "Devin McCourty", highlight: false, pathD: "M 340 156 L 385 162", stages: [[340, 156], [354, 158], [372, 160], [385, 162]], assignment: "Middle goal-line safety reading Wilson's eyes toward right slant" },
+            { pos: "LB1", player: "Jamie Collins", highlight: false, pathD: "M 255 184 L 178 228", stages: [[255, 184], [228, 202], [196, 218], [178, 228]], assignment: "Tracks RB Marshawn Lynch flaring into left flat" },
+            { pos: "LB2", player: "Dont'a Hightower", highlight: false, pathD: "M 385 186 L 385 206", stages: [[385, 186], [385, 196], [385, 204], [385, 206]], assignment: "Goal-line box linebacker holding interior gap" },
+            { pos: "DE1", player: "Rob Ninkovich", highlight: false, pathD: "M 244 205 L 244 214", stages: [[244, 205], [244, 210], [244, 214], [244, 214]], assignment: "Left defensive end contain/rush" },
+            { pos: "DT1", player: "Alan Branch", highlight: false, pathD: "M 288 205 L 288 214", stages: [[288, 205], [288, 210], [288, 214], [288, 214]], assignment: "Interior goal-line clog" },
+            { pos: "NT", player: "Vince Wilfork", highlight: false, pathD: "M 330 204 L 330 214", stages: [[330, 204], [330, 210], [330, 214], [330, 214]], assignment: "0-technique nose tackle occupying C Unger" },
+            { pos: "DE2", player: "Chandler Jones", highlight: false, pathD: "M 416 205 L 416 214", stages: [[416, 205], [416, 210], [416, 214], [416, 214]], assignment: "Right defensive end rush/hands up in passing lane" }
+          ]
+        },
+
+        /* ----------------------------------------------------------------------
+           D. THE CATCH — MONTANA TO CLARK (1981 NFC Championship • Jan 10, 1982)
+           ---------------------------------------------------------------------- */
+        {
+          id: "the_catch_1982",
+          shortTab: "The Catch ('82)",
+          title: "“The Catch” • Montana to Clark",
+          yearMatchup: "1981 NFC Championship (Jan 10, 1982) • 49ers vs. Cowboys",
+          situation: "3rd & 3 at DAL 6-Yard Line • 0:58 4Q",
+          offensiveFormation: "Red Right Tight — Sprint Right Option",
+          defensiveAlignment: "Cowboys Flex 4-3 Man-to-Man Coverage",
+          accuracyNote: "Documented 11-on-11 Bill Walsh 'Sprint Right Option' diagram & 1981 NFC Title film; rollout pursuit paths are illustrative chalkboard approximations.",
+          fieldMode: "goalline",
+          stageDescriptions: [
+            "Stage 1 (Pre-Snap): 49ers align in Red Right Tight at the DAL 6; WR2 Freddie Solomon and WR1 Dwight Clark align on the right side.",
+            "Stage 2 (Snap): C Fred Quillan snaps to QB Joe Montana under center; Montana sprints right while Solomon and Clark execute their crossing stems.",
+            "Stage 3 (Execution): Pressured by DE Too Tall Jones & LB D.D. Lewis near the right sideline, Montana lofts a high pass toward the back right of the end zone.",
+            "Stage 4 (Key Moment): WR1 Dwight Clark leaps at the back line of the end zone and makes a fingertip catch over CB1 Everson Walls."
+          ],
+          keyMoment: {
+            cx: 538,
+            cy: 42,
+            r: 23,
+            color: "#f7d046",
+            label: "TD! DWIGHT CLARK LEAPING FINGERTIP CATCH",
+            significance: "propelled the 49ers to a 28–27 win over Dallas and launched San Francisco's 1980s Super Bowl dynasty."
+          },
+          ballStages: [
+            [325, 235], // Stage 1: At C Quillan
+            [355, 268], // Stage 2: Snapped to QB Montana rolling right
+            [528, 274], // Stage 3: Released by Montana under heavy pressure near right sideline
+            [538, 42]   // Stage 4: Caught by WR1 Dwight Clark at back of end zone
+          ],
+          passes: [
+            { minStage: 2, d: "M 325 235 L 355 268", type: "dashed", color: "rgba(247,208,70,0.8)" },
+            { minStage: 3, d: "M 528 274 Q 558 155 540 48 M 533 58 L 540 45 L 546 58", type: "curved", color: "#f7d046" }
+          ],
+          offense: [
+            { pos: "QB", player: "Joe Montana", highlight: true, pathType: "route", pathD: "M 325 256 Q 425 278 528 274", stages: [[325, 256], [375, 270], [528, 274], [534, 276]], assignment: "Takes snap under center, sprints right on rollout, throws high off back foot over Too Tall Jones" },
+            { pos: "WR1", player: "Dwight Clark", highlight: true, pathType: "route", pathD: "M 488 235 L 446 62 L 538 42", stages: [[488, 235], [462, 138], [466, 52], [538, 42]], assignment: "Aligns tight right; stems inside to back of end zone, then breaks right along back line for leaping grab" },
+            { pos: "WR2", player: "Freddie Solomon", highlight: false, pathType: "route", pathD: "M 548 242 L 478 164 L 585 112", stages: [[548, 242], [492, 178], [552, 128], [585, 112]], assignment: "Primary Sprint Right Option target; stems inside then breaks to right front pylon, slipping slightly on turn" },
+            { pos: "TE", player: "Charle Young", highlight: false, pathType: "block", pathD: "M 432 235 L 442 208", stages: [[432, 235], [438, 218], [442, 210], [442, 208]], assignment: "Blocks right defensive end to help Montana get outside pocket" },
+            { pos: "RB", player: "Lenvil Elliott", highlight: false, pathType: "block", pathD: "M 358 294 Q 435 280 485 242", stages: [[358, 294], [412, 276], [468, 248], [485, 242]], assignment: "Sprints right from backfield to lead-block edge rusher on Montana's rollout" },
+            { pos: "FB", player: "Earl Cooper", highlight: false, pathType: "route", pathD: "M 135 235 L 135 128 L 225 96", stages: [[135, 235], [135, 172], [172, 118], [225, 96]], assignment: "Aligns split left; runs backside post-corner to occupy left-side Cowboys coverage" },
+            { pos: "LT", player: "Dan Audick", highlight: false, pathType: "block", pathD: "M 237 235 L 252 214", stages: [[237, 235], [244, 222], [250, 216], [252, 214]], assignment: "Cut-blocks backside rush so defenders cannot chase Montana from behind" },
+            { pos: "LG", player: "Randy Cross", highlight: false, pathType: "block", pathD: "M 281 235 L 296 214", stages: [[281, 235], [288, 222], [294, 216], [296, 214]], assignment: "Slide-protects right against Cowboys interior defensive tackle" },
+            { pos: "C", player: "Fred Quillan", highlight: false, pathType: "block", pathD: "M 325 235 L 340 214", stages: [[325, 235], [332, 222], [338, 216], [340, 214]], assignment: "Snaps ball to Montana and reach-blocks right A-gap" },
+            { pos: "RG", player: "John Ayers", highlight: false, pathType: "block", pathD: "M 369 235 L 386 214", stages: [[369, 235], [378, 222], [384, 216], [386, 214]], assignment: "Pulls/slides right to protect rollout lane" },
+            { pos: "RT", player: "Keith Fahnhorst", highlight: false, pathType: "block", pathD: "M 413 235 L 430 214", stages: [[413, 235], [422, 222], [428, 216], [430, 214]], assignment: "Blocks right B/C-gap on rollout side" }
+          ],
+          defense: [
+            { pos: "CB1", player: "Everson Walls", highlight: true, pathD: "M 482 184 L 448 72 L 522 50", stages: [[482, 184], [458, 134], [456, 66], [522, 50]], assignment: "Trails WR1 Dwight Clark in man coverage across back of end zone; Clark leaps over his outstretched arm" },
+            { pos: "CB2", player: "Benny Barnes", highlight: false, pathD: "M 548 188 L 574 116", stages: [[548, 188], [512, 165], [548, 132], [574, 116]], assignment: "Covers WR2 Freddie Solomon in right front corner of end zone" },
+            { pos: "DE2", player: "Ed 'Too Tall' Jones", highlight: true, pathD: "M 448 204 Q 485 245 516 262", stages: [[448, 204], [468, 232], [508, 258], [516, 262]], assignment: "6'9\" defensive end chases Montana to right sideline and leaps with arms raised on throw" },
+            { pos: "LB3", player: "D.D. Lewis", highlight: false, pathD: "M 466 176 Q 495 230 506 254", stages: [[466, 176], [480, 212], [500, 248], [506, 254]], assignment: "Right outside linebacker pursuing Montana on sprint-out" },
+            { pos: "LB2", player: "Bob Breunig", highlight: false, pathD: "M 335 174 L 395 162", stages: [[335, 174], [358, 170], [382, 165], [395, 162]], assignment: "Middle linebacker flowing right toward Montana's rollout" },
+            { pos: "LB1", player: "Mike Hegman", highlight: false, pathD: "M 235 176 L 265 166", stages: [[235, 176], [248, 172], [258, 168], [265, 166]], assignment: "Left linebacker holding backside hook zone" },
+            { pos: "DE1", player: "Harvey Martin", highlight: false, pathD: "M 225 204 L 254 218", stages: [[225, 204], [238, 212], [248, 216], [254, 218]], assignment: "Backside defensive end cut-blocked on rollout" },
+            { pos: "DT1", player: "John Dutton", highlight: false, pathD: "M 290 204 L 304 214", stages: [[290, 204], [296, 210], [302, 214], [304, 214]], assignment: "Left defensive tackle occupied by 49ers interior line" },
+            { pos: "DT2", player: "Randy White", highlight: false, pathD: "M 372 204 L 392 218", stages: [[372, 204], [380, 212], [388, 216], [392, 218]], assignment: "Hall of Fame DT battling double/slide block on right interior" },
+            { pos: "SS", player: "Charlie Waters", highlight: false, pathD: "M 390 124 L 445 92", stages: [[390, 124], [412, 112], [432, 98], [445, 92]], assignment: "Strong safety rotating toward right end zone" },
+            { pos: "FS", player: "Michael Downs", highlight: false, pathD: "M 215 130 L 228 96", stages: [[215, 130], [218, 118], [224, 104], [228, 96]], assignment: "Free safety covering FB Earl Cooper's backside post-corner" }
+          ]
+        },
+
+        /* ----------------------------------------------------------------------
+           E. THE MINNEAPOLIS MIRACLE (2017 NFC Divisional • Jan 14, 2018)
+           ---------------------------------------------------------------------- */
+        {
+          id: "minneapolis_miracle_2018",
+          shortTab: "Minneapolis Miracle ('18)",
+          title: "The Minneapolis Miracle",
+          yearMatchup: "2017 NFC Divisional (Jan 14, 2018) • Vikings vs. Saints",
+          situation: "3rd & 10 at MIN 39-Yard Line • 0:10 4Q",
+          offensiveFormation: "11 Personnel Shotgun Trips Right ('Buffalo Right, Seven Heaven')",
+          defensiveAlignment: "Saints 2-Deep Sideline Prevent / Man-Under",
+          accuracyNote: "Documented 'Buffalo Right, Seven Heaven' play call & All-22 film; Marcus Williams' missed-tackle angle is an illustrative chalkboard path.",
+          fieldMode: "midfield",
+          stageDescriptions: [
+            "Stage 1 (Pre-Snap): Vikings align in Shotgun Trips Right at their 39 with 10 seconds left, needing field-goal range; Diggs is wide right.",
+            "Stage 2 (Snap): C Pat Elflein snaps to QB Case Keenum; Diggs, Thielen, and Wright release on triple-'7' corner/out routes toward the right sideline.",
+            "Stage 3 (Execution): Keenum steps up and fires a 27-yard strike to WR1 Stefon Diggs leaping at the NO 34; FS Marcus Williams dives low and collides with CB2 Ken Crawley.",
+            "Stage 4 (Key Moment): Unscathed after Williams' missed tackle, WR1 Stefon Diggs turns up the right sideline for a 61-yard walk-off touchdown."
+          ],
+          keyMoment: {
+            cx: 616,
+            cy: 38,
+            r: 23,
+            color: "#f7d046",
+            label: "61-YD WALK-OFF TD! DIGGS SIDELINE RUN",
+            significance: "First walk-off postseason touchdown in NFL history with no time remaining in regulation, sending Minnesota to the NFC Championship Game."
+          },
+          ballStages: [
+            [315, 235], // Stage 1: At C Elflein
+            [315, 294], // Stage 2: Snapped to QB Case Keenum
+            [594, 128], // Stage 3: Caught by WR1 Stefon Diggs at NO 34 right sideline
+            [616, 38]   // Stage 4: Carried into end zone by WR1 Stefon Diggs
+          ],
+          passes: [
+            { minStage: 2, d: "M 315 235 L 315 294", type: "dashed", color: "rgba(247,208,70,0.8)" },
+            { minStage: 3, d: "M 315 284 Q 465 182 588 130 M 576 128 L 590 129 L 583 140", type: "curved", color: "#f7d046" }
+          ],
+          offense: [
+            { pos: "QB", player: "Case Keenum", highlight: true, pathType: "route", pathD: "M 315 294 L 322 282", stages: [[315, 294], [315, 292], [322, 282], [322, 282]], assignment: "Takes shotgun snap, steps up in pocket, delivers high 27-yard corner throw to Diggs" },
+            { pos: "WR1", player: "Stefon Diggs", highlight: true, pathType: "route", pathD: "M 602 235 L 556 164 L 594 128 L 616 38 M 608 49 L 616 36 L 623 49", stages: [[602, 235], [556, 168], [594, 128], [616, 38]], assignment: "Runs deep 7-corner route to NO 34, catches pass, keeps balance after missed tackle, sprints for TD" },
+            { pos: "WR2", player: "Adam Thielen", highlight: false, pathType: "route", pathD: "M 518 242 L 485 112 L 528 78", stages: [[518, 242], [496, 168], [492, 108], [528, 78]], assignment: "Aligns in outer right slot; runs deep vertical/corner stem to clear interior safety help" },
+            { pos: "WR3", player: "Jarius Wright", highlight: false, pathType: "route", pathD: "M 454 242 L 454 182 L 545 182", stages: [[454, 242], [454, 192], [522, 182], [545, 182]], assignment: "Aligns in inner right slot; runs 10-yard speed out to hold nickel defender underneath" },
+            { pos: "TE", player: "Kyle Rudolph", highlight: false, pathType: "route", pathD: "M 218 240 L 185 162 L 105 162", stages: [[218, 240], [192, 178], [136, 162], [105, 162]], assignment: "Aligns left wing; runs intermediate out route toward left sideline" },
+            { pos: "RB", player: "Jerick McKinnon", highlight: false, pathType: "block", pathD: "M 272 294 L 260 258", stages: [[272, 294], [266, 268], [260, 258], [260, 258]], assignment: "Stays in backfield to fortify left-side pass protection for Keenum" },
+            { pos: "LT", player: "Riley Reiff", highlight: false, pathType: "block", pathD: "M 231 235 L 236 266", stages: [[231, 235], [234, 252], [236, 266], [236, 266]], assignment: "Pass-protects left edge against DE Cameron Jordan" },
+            { pos: "LG", player: "Mike Remmers", highlight: false, pathType: "block", pathD: "M 273 235 L 275 262", stages: [[273, 235], [274, 250], [275, 262], [275, 262]], assignment: "Pass-protects left interior B-gap" },
+            { pos: "C", player: "Pat Elflein", highlight: false, pathType: "block", pathD: "M 315 235 L 315 260", stages: [[315, 235], [315, 248], [315, 260], [315, 260]], assignment: "Delivers shotgun snap and slides protection inside" },
+            { pos: "RG", player: "Joe Berger", highlight: false, pathType: "block", pathD: "M 357 235 L 355 262", stages: [[357, 235], [356, 250], [355, 262], [355, 262]], assignment: "Anchors right guard pocket against Saints DT" },
+            { pos: "RT", player: "Rashod Hill", highlight: false, pathType: "block", pathD: "M 399 235 L 395 266", stages: [[399, 235], [397, 252], [395, 266], [395, 266]], assignment: "Sets right tackle edge protection for Keenum's throw" }
+          ],
+          defense: [
+            { pos: "FS", player: "Marcus Williams", highlight: true, pathD: "M 495 76 L 588 126 L 542 152", stages: [[495, 76], [534, 96], [588, 126], [542, 152]], assignment: "Closes from deep half, dives low early at NO 34, misses Diggs and collides with CB2 Crawley" },
+            { pos: "CB2", player: "Ken Crawley", highlight: true, pathD: "M 594 185 L 554 156 L 552 148", stages: [[594, 185], [562, 168], [568, 144], [550, 148]], assignment: "Trails WR1 Diggs in coverage; knocked to turf by FS Williams' diving whiff" },
+            { pos: "NCB", player: "P.J. Williams", highlight: false, pathD: "M 465 186 L 538 182", stages: [[465, 186], [496, 184], [526, 182], [540, 178]], assignment: "Covers WR3 Jarius Wright's 10-yard out route near right sideline" },
+            { pos: "CB1", player: "Marshon Lattimore", highlight: false, pathD: "M 498 175 L 492 104", stages: [[498, 175], [495, 148], [492, 114], [512, 92]], assignment: "Matches WR2 Adam Thielen's vertical stem in right seam" },
+            { pos: "SS", player: "Vonn Bell", highlight: false, pathD: "M 225 94 L 155 138", stages: [[225, 94], [198, 112], [168, 132], [155, 138]], assignment: "Deep left safety rotating toward TE Rudolph on left side" },
+            { pos: "LB1", player: "Craig Robertson", highlight: false, pathD: "M 265 174 L 225 166", stages: [[265, 174], [248, 170], [234, 168], [225, 166]], assignment: "Drops into left hook/curl zone" },
+            { pos: "LB2", player: "Manti Te'o", highlight: false, pathD: "M 365 174 L 385 162", stages: [[365, 174], [374, 168], [382, 164], [385, 162]], assignment: "Drops into middle hook zone" },
+            { pos: "DE1", player: "Cameron Jordan", highlight: false, pathD: "M 225 206 L 238 258", stages: [[225, 206], [232, 236], [238, 258], [240, 262]], assignment: "Rushes left edge against LT Reiff & RB McKinnon" },
+            { pos: "DT1", player: "David Onyemata", highlight: false, pathD: "M 284 206 L 284 252", stages: [[284, 206], [284, 232], [284, 252], [284, 254]], assignment: "Interior pass rush" },
+            { pos: "DT2", player: "Tyeler Davison", highlight: false, pathD: "M 348 206 L 348 252", stages: [[348, 206], [348, 232], [348, 252], [348, 254]], assignment: "Interior pass rush" },
+            { pos: "DE2", player: "George Johnson", highlight: false, pathD: "M 405 206 L 392 258", stages: [[405, 206], [398, 236], [392, 258], [390, 262]], assignment: "Right edge rush contained by RT Hill" }
+          ]
+        },
+
+        /* ----------------------------------------------------------------------
+           F. THE IMMACULATE RECEPTION (1972 AFC Divisional • Dec 23, 1972)
+           ---------------------------------------------------------------------- */
         {
           id: "immaculate_reception_1972",
-          title: "“Immaculate Reception” • Bradshaw to Harris",
-          context: "1972 AFC Divisional • 4th & 10 Deflection Catch",
-          svgContent: `
-            <path class="chalk-sketch-line chalk-step-1" pathLength="1" stroke="rgba(244,244,240,0.28)" stroke-width="1.4" d="M 15 52 L 265 52" />
-            <circle class="chalk-sketch-line chalk-step-1" pathLength="1" cx="115" cy="58" r="5.2" stroke="rgba(244,244,240,0.8)" stroke-width="1.8" />
-            <circle class="chalk-sketch-line chalk-step-2" pathLength="1" cx="95" cy="52" r="5.5" stroke="rgba(247,208,70,0.9)" stroke-width="1.8" />
-            <path class="chalk-sketch-dashed chalk-step-3" stroke="rgba(244,244,240,0.85)" stroke-width="1.8" d="M 121 58 L 175 26" />
-            <path class="chalk-sketch-line chalk-step-4" pathLength="1" stroke="rgba(247,208,70,0.92)" stroke-width="2" d="M 95 45 L 154 34 L 246 13 M 236 10 L 248 13 L 239 20" />
-          `
+          shortTab: "Immaculate Reception ('72)",
+          title: "The Immaculate Reception",
+          yearMatchup: "1972 AFC Divisional (Dec 23, 1972) • Steelers vs. Raiders",
+          situation: "4th & 10 at PIT 40-Yard Line • 0:22 4Q",
+          offensiveFormation: "Pro Set / Split Backs ('66 Circle Option')",
+          defensiveAlignment: "Raiders 4-3 Deep Zone / Man-Under Coverage",
+          accuracyNote: "Documented 1972 Steelers '66 Circle Option' call & game film; deflection angle and backside coverage paths are illustrative chalkboard approximations.",
+          fieldMode: "midfield",
+          stageDescriptions: [
+            "Stage 1 (Pre-Snap): Steelers align in Pro Set Split Backs at their 40 on 4th & 10 with RB2 Franco Harris left and RB1 John Fuqua right.",
+            "Stage 2 (Snap): C Ray Mansfield snaps to QB Terry Bradshaw; Raiders DL rushes hard, flushing Bradshaw to his right as Fuqua releases down the seam.",
+            "Stage 3 (Execution): Bradshaw fires deep middle to RB1 Fuqua at the OAK 35; Raiders FS Jack Tatum collides with Fuqua, deflecting the ball backward toward the OAK 42.",
+            "Stage 4 (Key Moment): Hustling downfield, RB2 Franco Harris scoops the ricochet inches off the turf and sprints down the left sideline for the winning TD."
+          ],
+          keyMoment: {
+            cx: 124,
+            cy: 44,
+            r: 23,
+            color: "#f7d046",
+            label: "SHOESTRING CATCH & 60-YD TD BY RB2 HARRIS!",
+            significance: "Voted the greatest play in NFL history for the league's 100th anniversary, giving Pittsburgh its first-ever postseason victory (13–7)."
+          },
+          ballStages: [
+            [325, 235], // Stage 1: At C Mansfield
+            [365, 286], // Stage 2: Snapped to QB Bradshaw scrambling right
+            [358, 118], // Stage 3: Collision & deflection at OAK 35 (Fuqua / Tatum)
+            [124, 44]   // Stage 4: Scooped at OAK 42 by RB2 Franco Harris & carried down left sideline
+          ],
+          passes: [
+            { minStage: 2, d: "M 325 235 L 365 286", type: "dashed", color: "rgba(247,208,70,0.8)" },
+            { minStage: 3, d: "M 392 290 Q 375 205 358 122", type: "curved", color: "rgba(244,244,240,0.9)" },
+            { minStage: 4, d: "M 358 118 Q 312 142 278 156", type: "curved", color: "#f7d046" }
+          ],
+          offense: [
+            { pos: "QB", player: "Terry Bradshaw", highlight: true, pathType: "route", pathD: "M 325 262 Q 368 302 392 290", stages: [[325, 262], [352, 286], [392, 290], [392, 290]], assignment: "Evades Raiders pass rush, scrambles right, throws deep down middle seam toward RB1 Fuqua" },
+            { pos: "RB2", player: "Franco Harris", highlight: true, pathType: "route", pathD: "M 278 294 L 278 156 L 124 44 M 126 57 L 122 42 L 136 47", stages: [[278, 294], [278, 232], [278, 156], [124, 44]], assignment: "Starts in pass protection, releases downfield on scramble, scoops deflected ball at OAK 42 and scores" },
+            { pos: "RB1", player: "John 'Frenchy' Fuqua", highlight: true, pathType: "route", pathD: "M 372 294 Q 395 215 358 118", stages: [[372, 294], [382, 218], [358, 118], [362, 116]], assignment: "Releases from right backfield down middle-right seam to OAK 35 where collision with FS Tatum occurs" },
+            { pos: "WR1", player: "Ron Shanklin", highlight: false, pathType: "route", pathD: "M 82 235 L 82 104 L 145 76", stages: [[82, 235], [82, 168], [108, 102], [145, 76]], assignment: "Splits wide left; runs deep route clearing Raiders CB1 Willie Brown downfield" },
+            { pos: "WR2", player: "Barry Pearson", highlight: false, pathType: "route", pathD: "M 588 235 L 588 106 L 620 84", stages: [[588, 235], [588, 168], [596, 108], [620, 84]], assignment: "Splits wide right; runs deep outside route to occupy Raiders right cornerback" },
+            { pos: "TE", player: "Larry Brown", highlight: false, pathType: "route", pathD: "M 424 235 L 424 166 L 492 152", stages: [[424, 235], [424, 188], [462, 160], [492, 152]], assignment: "Aligns tight right; runs intermediate out/curl route" },
+            { pos: "LT", player: "Jon Kolb", highlight: false, pathType: "block", pathD: "M 237 235 L 244 268", stages: [[237, 235], [240, 254], [244, 268], [244, 268]], assignment: "Pass-blocks Raiders RDE Tony Cline on left edge" },
+            { pos: "LG", player: "Jim Clack", highlight: false, pathType: "block", pathD: "M 281 235 L 285 264", stages: [[281, 235], [283, 250], [285, 264], [285, 264]], assignment: "Pass-protects left interior gap" },
+            { pos: "C", player: "Ray Mansfield", highlight: false, pathType: "block", pathD: "M 325 235 L 325 262", stages: [[325, 235], [325, 248], [325, 262], [325, 262]], assignment: "Snaps ball to Bradshaw and battles interior rush" },
+            { pos: "RG", player: "Bruce Van Dyke", highlight: false, pathType: "block", pathD: "M 369 235 L 364 264", stages: [[369, 235], [366, 250], [364, 264], [364, 264]], assignment: "Blocks Raiders LDT Otis Sistrunk" },
+            { pos: "RT", player: "Gerry Mullins", highlight: false, pathType: "block", pathD: "M 413 235 L 402 268", stages: [[413, 235], [408, 252], [402, 268], [402, 268]], assignment: "Pass-protects right edge, later throwing downfield block for Harris" }
+          ],
+          defense: [
+            { pos: "FS", player: "Jack Tatum", highlight: true, pathD: "M 345 74 L 358 118", stages: [[345, 74], [350, 92], [358, 118], [364, 114]], assignment: "Drives down from deep middle safety to deliver big hit on RB1 Fuqua at OAK 35 as ball arrives" },
+            { pos: "LB3", player: "Phil Villapiano", highlight: true, pathD: "M 405 176 L 366 132 L 210 88", stages: [[405, 176], [385, 152], [366, 132], [210, 88]], assignment: "Covers RB1 Fuqua down seam, then chases RB2 Harris across field after deflection" },
+            { pos: "LB2", player: "Dan Conners", highlight: false, pathD: "M 325 174 L 302 156 L 195 96", stages: [[325, 174], [312, 164], [302, 156], [195, 96]], assignment: "Middle linebacker dropping into hook zone, then pursuing Harris toward left sideline" },
+            { pos: "LB1", player: "Gerald Irons", highlight: false, pathD: "M 245 176 L 235 154 L 168 78", stages: [[245, 176], [240, 164], [235, 154], [168, 78]], assignment: "Left outside linebacker; chases Harris down left numbers toward end zone" },
+            { pos: "CB1", player: "Willie Brown", highlight: false, pathD: "M 82 184 L 128 78", stages: [[82, 184], [86, 148], [108, 98], [128, 78]], assignment: "Hall of Fame CB covering WR1 Shanklin deep down left side" },
+            { pos: "CB2", player: "Alonzo Thomas", highlight: false, pathD: "M 588 184 L 606 86", stages: [[588, 184], [590, 148], [598, 108], [606, 86]], assignment: "Right cornerback covering WR2 Pearson deep" },
+            { pos: "SS", player: "George Atkinson", highlight: false, pathD: "M 455 96 L 478 136", stages: [[455, 96], [464, 114], [474, 132], [478, 136]], assignment: "Strong safety rotating over TE Larry Brown on right side" },
+            { pos: "DE1", player: "Tony Cline", highlight: false, pathD: "M 232 206 L 254 272", stages: [[232, 206], [242, 244], [254, 272], [258, 274]], assignment: "Rushes off left edge, flushing Bradshaw right" },
+            { pos: "DT1", player: "Art Thoms", highlight: false, pathD: "M 292 206 L 318 272", stages: [[292, 206], [304, 244], [318, 272], [322, 274]], assignment: "Collapses interior pocket, nearly sacking Bradshaw" },
+            { pos: "DT2", player: "Otis Sistrunk", highlight: false, pathD: "M 364 206 L 372 266", stages: [[364, 206], [368, 242], [372, 266], [374, 268]], assignment: "Pushes right interior pocket" },
+            { pos: "DE2", player: "Horace Jones", highlight: false, pathD: "M 420 206 L 408 274", stages: [[420, 206], [414, 244], [408, 274], [406, 276]], assignment: "Right edge pass rush forcing Bradshaw's throw" }
+          ]
         }
       ];
 
@@ -8066,7 +8697,7 @@
       `;
 
       const selectSessionUniqueNflPlays = (count = 3) => {
-        const storageKey = "chalked_session_nfl_history_used_v1";
+        const storageKey = "chalked_session_nfl_history_used_v2";
         let usedIds = [];
         try {
           usedIds = JSON.parse(sessionStorage.getItem(storageKey) || "[]");
@@ -8076,10 +8707,7 @@
         }
 
         const usedSet = new Set(usedIds);
-        let available = NFL_HISTORY_CHALK_PLAYS.filter(p => !usedSet.has(p.id));
-
-        // If the visitor has seen almost all plays across previous page loads in this session,
-        // keep the ones not yet used first, then fill without any duplicate on the current page.
+        const available = NFL_HISTORY_CHALK_PLAYS.filter(p => !usedSet.has(p.id));
         const pageSelected = [];
         const pageSet = new Set();
 
@@ -8110,29 +8738,359 @@
         return pageSelected;
       };
 
+      // Builds the 11-vs-11 X's & O's SVG Field + Position Information Panel inside a slot
+      const mountNflHistoricalPlaybookSlot = (slotEl, initialPlay, slotIndex) => {
+        let activePlay = initialPlay;
+        let currentStage = 1; // 1..4
+        let stageTimers = [];
+
+        const clearStageTimers = () => {
+          stageTimers.forEach(t => clearTimeout(t));
+          stageTimers = [];
+        };
+
+        const renderSlotMarkup = () => {
+          const isGoalLine = activePlay.fieldMode === "goalline";
+          const fieldMarkingsSvg = `
+            <!-- Outer Chalk Sidelines & End Zone / Yard Lines -->
+            <rect x="18" y="14" width="644" height="352" rx="4" fill="none" stroke="rgba(244,244,240,0.22)" stroke-width="1.5" />
+            ${isGoalLine ? `
+              <rect x="18" y="14" width="644" height="78" fill="rgba(247,208,70,0.035)" stroke="none" />
+              <line x1="18" y1="92" x2="662" y2="92" stroke="rgba(244,244,240,0.52)" stroke-width="2.2" />
+              <text x="30" y="34" fill="rgba(244,244,240,0.25)" font-family="'Chakra Petch', sans-serif" font-weight="700" font-size="11" letter-spacing="3">END ZONE</text>
+              <text x="580" y="86" fill="rgba(244,244,240,0.38)" font-family="'Chakra Petch', sans-serif" font-weight="700" font-size="10">GOAL LINE</text>
+            ` : `
+              <line x1="18" y1="88" x2="662" y2="88" stroke="rgba(244,244,240,0.16)" stroke-width="1.2" />
+              <text x="28" y="84" fill="rgba(244,244,240,0.28)" font-family="'Chakra Petch', sans-serif" font-weight="700" font-size="10">OPP 30</text>
+            `}
+            <line x1="18" y1="162" x2="662" y2="162" stroke="rgba(244,244,240,0.16)" stroke-width="1.2" />
+            <!-- Line of Scrimmage (LOS) -->
+            <line x1="18" y1="235" x2="662" y2="235" stroke="rgba(244,244,240,0.42)" stroke-width="1.6" stroke-dasharray="6 5" />
+            <text x="26" y="230" fill="rgba(247,208,70,0.62)" font-family="'Chakra Petch', sans-serif" font-weight="700" font-size="9.5">LOS</text>
+            <line x1="18" y1="308" x2="662" y2="308" stroke="rgba(244,244,240,0.14)" stroke-width="1.1" />
+            <!-- Hash Marks -->
+            <path stroke="rgba(244,244,240,0.2)" stroke-width="1.2" d="M 245 120 L 255 120 M 425 120 L 435 120 M 245 198 L 255 198 M 425 198 L 435 198 M 245 272 L 255 272 M 425 272 L 435 272" />
+          `;
+
+          // Offensive Route & Blocking Paths
+          const offPathsSvg = activePlay.offense.map((p, idx) => {
+            if (p.pathType === "block") {
+              return `<path class="xo-dashed-path off-path" data-off-path="${idx}" stroke="rgba(244,244,240,0.55)" stroke-width="1.7" d="${p.pathD}" />`;
+            }
+            const routeStroke = p.highlight ? "rgba(247,208,70,0.9)" : "rgba(244,244,240,0.78)";
+            return `<path class="xo-route-path off-path" pathLength="1" data-off-path="${idx}" stroke="${routeStroke}" stroke-width="${p.highlight ? '2.3' : '1.85'}" d="${p.pathD}" />`;
+          }).join("");
+
+          // Defensive Pursuit / Coverage Dashed Paths
+          const defPathsSvg = activePlay.defense.map((d, idx) => {
+            const defStroke = d.highlight ? "rgba(232,93,86,0.85)" : "rgba(244,244,240,0.42)";
+            return `<path class="xo-dashed-path def-path" data-def-path="${idx}" stroke="${defStroke}" stroke-width="${d.highlight ? '2' : '1.45'}" d="${d.pathD}" />`;
+          }).join("");
+
+          // Curved Passes & Laterals
+          const passesSvg = (activePlay.passes || []).map((pass, idx) => {
+            if (pass.type === "dashed") {
+              return `<path class="xo-dashed-path pass-path" data-pass-idx="${idx}" data-min-stage="${pass.minStage}" stroke="${pass.color}" stroke-width="1.9" d="${pass.d}" />`;
+            }
+            return `<path class="xo-curved-pass pass-path" pathLength="1" data-pass-idx="${idx}" data-min-stage="${pass.minStage}" stroke="${pass.color}" stroke-width="2.4" d="${pass.d}" />`;
+          }).join("");
+
+          // 11 Offensive Players — Exclusively X Symbols + Position Abbreviations
+          const offenseTokensSvg = activePlay.offense.map((p, idx) => {
+            const [x, y] = p.stages[0];
+            const color = p.highlight ? "#f7d046" : "#f4f4f0";
+            return `
+              <g class="xo-token-group xo-offense-token" data-off-idx="${idx}" style="transform: translate(${x}px, ${y}px);">
+                <path d="M -6.5 -6.5 L 6.5 6.5 M 6.5 -6.5 L -6.5 6.5" stroke="${color}" stroke-width="${p.highlight ? '2.8' : '2.3'}" stroke-linecap="round" />
+                <text x="0" y="16" text-anchor="middle" fill="${color}" font-family="'Chakra Petch', sans-serif" font-weight="800" font-size="9.5">${p.pos}</text>
+              </g>
+            `;
+          }).join("");
+
+          // 11 Defensive Players — Exclusively O Symbols + Position Abbreviations
+          const defenseTokensSvg = activePlay.defense.map((d, idx) => {
+            const [x, y] = d.stages[0];
+            const color = d.highlight ? "#e85d56" : "rgba(244,244,240,0.88)";
+            return `
+              <g class="xo-token-group xo-defense-token" data-def-idx="${idx}" style="transform: translate(${x}px, ${y}px);">
+                <circle cx="0" cy="0" r="6.8" fill="rgba(8,12,10,0.75)" stroke="${color}" stroke-width="${d.highlight ? '2.6' : '2.1'}" />
+                <text x="0" y="-10" text-anchor="middle" fill="${color}" font-family="'Chakra Petch', sans-serif" font-weight="700" font-size="9">${d.pos}</text>
+              </g>
+            `;
+          }).join("");
+
+          // Small Football Symbol (Oval + Chalk Laces)
+          const [bx, by] = activePlay.ballStages[0];
+          const ballSvg = `
+            <g class="xo-ball-group" data-ball-token style="transform: translate(${bx}px, ${by}px);">
+              <ellipse cx="0" cy="0" rx="7.2" ry="4.6" transform="rotate(-22)" fill="#b4692c" stroke="#f7d046" stroke-width="1.6" />
+              <line x1="-3" y1="-1" x2="3" y2="1" stroke="#f4f4f0" stroke-width="1.1" />
+            </g>
+          `;
+
+          // Stage 4 Key Moment Circle & Banner
+          const km = activePlay.keyMoment;
+          const keyMomentSvg = `
+            <g class="xo-key-moment-layer">
+              <circle class="xo-key-moment-ring" pathLength="1" cx="${km.cx}" cy="${km.cy}" r="${km.r}" stroke="${km.color}" stroke-width="2.6" stroke-dasharray="1" />
+              <text class="xo-key-moment-ring" x="${Math.min(540, Math.max(140, km.cx))}" y="${Math.max(24, km.cy - km.r - 7)}" text-anchor="middle" fill="${km.color}" font-family="'Permanent Marker', cursive" font-size="11.5">${km.label}</text>
+            </g>
+          `;
+
+          // Position Breakdown Table Rows (11 Offense + Key Defense Units)
+          const offRowsHtml = activePlay.offense.map(p => `
+            <tr class="${p.highlight ? 'row-highlight' : ''}">
+              <td class="pos-code-cell">X • ${p.pos}</td>
+              <td><strong>${p.player}:</strong> ${p.assignment}</td>
+            </tr>
+          `).join("");
+
+          const defRowsHtml = activePlay.defense.map(d => `
+            <tr class="row-defense ${d.highlight ? 'row-highlight' : ''}">
+              <td class="pos-code-cell">O • ${d.pos}</td>
+              <td><strong>${d.player}:</strong> ${d.assignment}</td>
+            </tr>
+          `).join("");
+
+          const switcherHtml = NFL_HISTORY_CHALK_PLAYS.map(p => `
+            <button type="button" class="nfl-xo-play-btn ${p.id === activePlay.id ? 'active' : ''}" data-select-play="${p.id}">
+              ${p.shortTab}
+            </button>
+          `).join("");
+
+          slotEl.innerHTML = `
+            <div class="nfl-history-chalk-card" data-chalk-draw data-illust-id="nfl_xo_slot_${slotIndex}_${activePlay.id}">
+              <div class="nfl-xo-top-bar">
+                <div class="nfl-xo-title-wrap">
+                  <span class="nfl-xo-eyebrow">🏈 COORDINATOR’S HISTORICAL X’S &amp; O’S CHALKBOARD • 11-ON-11 BREAKDOWN</span>
+                  <h3 class="nfl-xo-main-heading">${activePlay.title} — <span style="color:var(--chalk-yellow); font-family:var(--font-athletic); font-size:0.95rem;">${activePlay.yearMatchup}</span></h3>
+                </div>
+                <div class="nfl-xo-play-switcher" role="tablist" aria-label="Select Historical NFL Play">
+                  ${switcherHtml}
+                </div>
+              </div>
+
+              <div class="nfl-xo-grid">
+                <!-- LEFT: 4-Stage 11v11 X's & O's Chalkboard Field -->
+                <div class="nfl-xo-board-col">
+                  <div class="nfl-xo-stage-bar">
+                    <div class="nfl-xo-stage-steps" role="group" aria-label="4-Stage Play Progression">
+                      <button type="button" class="nfl-xo-stage-btn active" data-stage-btn="1">1. Pre-Snap</button>
+                      <button type="button" class="nfl-xo-stage-btn" data-stage-btn="2">2. Snap</button>
+                      <button type="button" class="nfl-xo-stage-btn" data-stage-btn="3">3. Execution</button>
+                      <button type="button" class="nfl-xo-stage-btn" data-stage-btn="4">4. Key Moment</button>
+                    </div>
+                    <button type="button" class="nfl-xo-replay-btn" data-replay-stages>▶ Replay 4 Stages</button>
+                  </div>
+
+                  <div class="nfl-xo-field-frame">
+                    <svg class="nfl-history-chalk-svg" viewBox="0 0 680 380" role="img" aria-label="${activePlay.title} 11-on-11 X and O Play Diagram">
+                      ${fieldMarkingsSvg}
+                      ${offPathsSvg}
+                      ${defPathsSvg}
+                      ${passesSvg}
+                      ${defenseTokensSvg}
+                      ${offenseTokensSvg}
+                      ${ballSvg}
+                      ${keyMomentSvg}
+                      ${createChalkStickSvgMarkup(280, 180)}
+                    </svg>
+                  </div>
+
+                  <div class="nfl-xo-stage-caption-bar" data-stage-caption>
+                    ${activePlay.stageDescriptions[0]}
+                  </div>
+
+                  <div class="nfl-xo-legend-row">
+                    <span><strong style="color:var(--chalk-white);">X</strong> = Offense (11)</span>
+                    <span><strong style="color:var(--chalk-white);">O</strong> = Defense (11)</span>
+                    <span><strong style="color:var(--chalk-yellow);">───►</strong> Route</span>
+                    <span><strong style="color:var(--chalk-muted);">- - -►</strong> Block / Pursuit</span>
+                    <span><strong style="color:var(--chalk-yellow);">╭──►</strong> Pass / Lateral</span>
+                    <span><strong>🏈</strong> Football</span>
+                  </div>
+                </div>
+
+                <!-- RIGHT: Position Information & Tactical Breakdown Panel -->
+                <div class="nfl-xo-panel-col">
+                  <div class="nfl-xo-meta-grid">
+                    <div class="nfl-xo-meta-box">
+                      <span class="nfl-xo-meta-label">Offensive Formation (11 X’s)</span>
+                      <span class="nfl-xo-meta-val">${activePlay.offensiveFormation}</span>
+                    </div>
+                    <div class="nfl-xo-meta-box">
+                      <span class="nfl-xo-meta-label">Defensive Alignment (11 O’s)</span>
+                      <span class="nfl-xo-meta-val">${activePlay.defensiveAlignment}</span>
+                    </div>
+                  </div>
+
+                  <div class="nfl-xo-table-scroll">
+                    <table class="nfl-xo-pos-table" aria-label="11-on-11 Positional Responsibilities">
+                      <thead>
+                        <tr>
+                          <th>Pos</th>
+                          <th>Documented Assignment (${activePlay.situation})</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${offRowsHtml}
+                        ${defRowsHtml}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div class="nfl-xo-significance-box">
+                    <strong style="color:var(--chalk-yellow);">★ Defining Historical Moment:</strong> ${activePlay.keyMoment.significance}
+                  </div>
+
+                  <div class="nfl-xo-accuracy-note">
+                    📋 ${activePlay.accuracyNote}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          // Bind stage buttons, replay button & play switcher tabs
+          slotEl.querySelectorAll("[data-stage-btn]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              clearStageTimers();
+              sfx.playTap();
+              applyStageState(Number(btn.dataset.stageBtn) || 1);
+            });
+          });
+
+          slotEl.querySelector("[data-replay-stages]")?.addEventListener("click", () => {
+            sfx.playTap();
+            runFourStageSequence();
+          });
+
+          slotEl.querySelectorAll("[data-select-play]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const nextPlay = NFL_HISTORY_CHALK_PLAYS.find(p => p.id === btn.dataset.selectPlay);
+              if (!nextPlay || nextPlay.id === activePlay.id) return;
+              clearStageTimers();
+              sfx.playTap();
+              activePlay = nextPlay;
+              renderSlotMarkup();
+              runFourStageSequence();
+            });
+          });
+        };
+
+        const applyStageState = (stageNum) => {
+          currentStage = Math.min(4, Math.max(1, stageNum));
+          const stageIdx = currentStage - 1;
+
+          // Update active stage pill
+          slotEl.querySelectorAll("[data-stage-btn]").forEach(btn => {
+            btn.classList.toggle("active", Number(btn.dataset.stageBtn) === currentStage);
+          });
+
+          // Update stage narration caption
+          const captionEl = slotEl.querySelector("[data-stage-caption]");
+          if (captionEl && activePlay.stageDescriptions[stageIdx]) {
+            captionEl.innerHTML = `<strong style="color:var(--chalk-yellow);">STAGE ${currentStage} OF 4:</strong> ${activePlay.stageDescriptions[stageIdx]}`;
+          }
+
+          // 1. Move 11 Offensive X tokens to their stage coordinates
+          activePlay.offense.forEach((p, idx) => {
+            const tokenEl = slotEl.querySelector(`[data-off-idx="${idx}"]`);
+            const coords = p.stages[stageIdx] || p.stages[0];
+            if (tokenEl && coords) {
+              tokenEl.style.transform = `translate(${coords[0]}px, ${coords[1]}px)`;
+            }
+            const pathEl = slotEl.querySelector(`[data-off-path="${idx}"]`);
+            if (pathEl) {
+              const showPath = (p.pathType === "block" && currentStage >= 2) || (p.pathType === "route" && currentStage >= 2);
+              pathEl.classList.toggle("is-visible", showPath);
+            }
+          });
+
+          // 2. Move 11 Defensive O tokens to their stage coordinates
+          activePlay.defense.forEach((d, idx) => {
+            const tokenEl = slotEl.querySelector(`[data-def-idx="${idx}"]`);
+            const coords = d.stages[stageIdx] || d.stages[0];
+            if (tokenEl && coords) {
+              tokenEl.style.transform = `translate(${coords[0]}px, ${coords[1]}px)`;
+            }
+            const pathEl = slotEl.querySelector(`[data-def-path="${idx}"]`);
+            if (pathEl) {
+              pathEl.classList.toggle("is-visible", currentStage >= 2);
+            }
+          });
+
+          // 3. Move the Football token to its stage coordinates
+          const ballEl = slotEl.querySelector("[data-ball-token]");
+          const ballCoords = activePlay.ballStages[stageIdx] || activePlay.ballStages[0];
+          if (ballEl && ballCoords) {
+            ballEl.style.transform = `translate(${ballCoords[0]}px, ${ballCoords[1]}px)`;
+          }
+
+          // 4. Reveal progressive Snap / Lateral / Forward Pass paths
+          slotEl.querySelectorAll("[data-pass-idx]").forEach(passEl => {
+            const minSt = Number(passEl.dataset.minStage) || 2;
+            passEl.classList.toggle("is-visible", currentStage >= minSt);
+          });
+
+          // 5. Reveal Stage 4 Key Moment Circle & Callout
+          slotEl.querySelectorAll(".xo-key-moment-ring").forEach(ringEl => {
+            ringEl.classList.toggle("is-visible", currentStage === 4);
+          });
+        };
+
+        const runFourStageSequence = () => {
+          clearStageTimers();
+          const cardEl = slotEl.querySelector(".nfl-history-chalk-card");
+          if (cardEl) {
+            cardEl.classList.remove("is-chalk-finished");
+            cardEl.classList.add("is-chalk-drawing");
+          }
+
+          applyStageState(1);
+
+          const prefersReducedMotion =
+            window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (prefersReducedMotion) {
+            applyStageState(4);
+            if (cardEl) {
+              cardEl.classList.remove("is-chalk-drawing");
+              cardEl.classList.add("is-chalk-finished");
+            }
+            return;
+          }
+
+          stageTimers.push(setTimeout(() => applyStageState(2), 900));
+          stageTimers.push(setTimeout(() => applyStageState(3), 1850));
+          stageTimers.push(setTimeout(() => {
+            applyStageState(4);
+            if (cardEl) {
+              cardEl.classList.remove("is-chalk-drawing");
+              cardEl.classList.add("is-chalk-finished");
+            }
+          }, 2850));
+        };
+
+        renderSlotMarkup();
+        applyStageState(1);
+
+        slotEl._runFourStageSequence = runFourStageSequence;
+        slotEl._pauseStageTimers = clearStageTimers;
+      };
+
       const initChalkScrollExperience = () => {
         const rootEl = document.documentElement;
         const prefersReducedMotion =
           window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        // 1. Populate the reserved decorative NFL History Play slots (never repeats a play in one session)
+        // 1. Populate the reserved decorative NFL History Play slots with 11-on-11 X's & O's Playbooks
         const nflSlots = Array.from(document.querySelectorAll("[data-nfl-history-slot]"));
         const sessionNflPlays = selectSessionUniqueNflPlays(nflSlots.length);
 
         nflSlots.forEach((slotEl, idx) => {
-          const play = sessionNflPlays[idx];
+          const play = sessionNflPlays[idx] || NFL_HISTORY_CHALK_PLAYS[idx % NFL_HISTORY_CHALK_PLAYS.length];
           if (!play) return;
-          slotEl.innerHTML = `
-            <div class="nfl-history-chalk-card" data-chalk-draw data-illust-id="nfl_hist_${play.id}">
-              <svg class="nfl-history-chalk-svg" viewBox="0 0 280 68" aria-hidden="true">
-                ${play.svgContent}
-                ${createChalkStickSvgMarkup(75, 34)}
-              </svg>
-              <div class="nfl-history-caption">
-                <strong>🏈 NFL HISTORY CHALK:</strong> ${play.title} <span>(${play.context})</span>
-              </div>
-            </div>
-          `;
+          mountNflHistoricalPlaybookSlot(slotEl, play, idx);
         });
 
         // 2. Inject the small temporary chalk stick into decorative background/divider SVGs
@@ -8178,14 +9136,17 @@
           ).forEach(el => {
             el.classList.add("is-chalk-drawn", "is-chalk-finished");
           });
+          nflSlots.forEach(s => {
+            if (typeof s._runFourStageSequence === "function") s._runFourStageSequence();
+          });
           return;
         }
 
         rootEl.classList.add("js-chalk-scroll-ready");
 
         // 4. Non-Intrusive IntersectionObserver:
-        //    - Triggers background chalk drawing once when entering the viewport.
-        //    - Shows the small chalk stick ONLY while actively drawing (~1.1s), then hides it.
+        //    - Triggers background chalk drawing & 4-stage 11v11 NFL playbook progression once when entering view.
+        //    - Shows the small chalk stick ONLY while actively drawing, then hides it.
         //    - Pauses offscreen animations and stops audio immediately when leaving the visible area.
         const finishTimers = new Map();
 
@@ -8193,9 +9154,9 @@
           entries.forEach((entry) => {
             const target = entry.target;
             const illustId = target.dataset.illustId || "";
+            const parentSlot = target.closest("[data-nfl-history-slot]");
 
             if (!entry.isIntersecting) {
-              // Pause decorative animation & stop any audio immediately when offscreen
               target.classList.add("is-offscreen-paused");
               if (illustId) {
                 sfx.stopIllustrationChalkAudio(illustId);
@@ -8208,8 +9169,12 @@
             if (!target.classList.contains("is-chalk-drawn")) {
               target.classList.add("is-chalk-drawn", "is-chalk-drawing");
 
+              if (parentSlot && typeof parentSlot._runFourStageSequence === "function") {
+                parentSlot._runFourStageSequence();
+              }
+
               if (illustId) {
-                sfx.startIllustrationChalkAudio(illustId, 1100);
+                sfx.startIllustrationChalkAudio(illustId, 1150);
               }
 
               const timer = setTimeout(() => {
@@ -8219,7 +9184,7 @@
                   sfx.stopIllustrationChalkAudio(illustId);
                 }
                 finishTimers.delete(target);
-              }, 1150);
+              }, 1200);
 
               finishTimers.set(target, timer);
             }
